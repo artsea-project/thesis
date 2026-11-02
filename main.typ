@@ -28,6 +28,7 @@
 #include "chapters/2_organization.typ"
 #include "chapters/4_methodology.typ"
 #include "chapters/3_existing_solutions.typ"
+#include "chapters/tech_stack.typ"
 #include "chapters/3_concept_and_solution_design.typ"
 #include "chapters/5_results.typ"
 #include "chapters/6_summary.typ"
