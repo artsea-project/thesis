@@ -6,7 +6,7 @@ Proces inżynierii wymagań rozpoczął się od przeanalizowania docelowej grupy
 
 - *Artysta (Twórca)* - główny użytkownik systemu. Grupa ta charakteryzuje się wysoką wrażliwością estetyczną, lecz na ogół nie posiada specjalistycznych umiejętności technicznych i programistycznych. Głównym celem tego aktora jest szybkie stworzenie scentralizowanego, uporządkowanego portfolio. Artysta oczekuje wysoce intuicyjnego interfejsu. Aktor ten korzysta z panelu zarządzania głównie na komputerze stacjonarnym w celu wgrywania plików, jednak wymaga również możliwości zarządzania treścią z poziomu urządzeń mobilnych.
 
-- *Odbiorca (Użytkownik końcowy)* - osoba odwiedzająca wygenerowane portfolio, reprezentująca potencjalnych klientów lub miłośników sztuki. Jej główną potrzebą jest płynne i wygodne przeglądanie galerii, ułatwione dzięki mechanizmom filtrowania prac oraz zoptymalizowanemu czasowi ładowania grafik. Ze względu na fakt, iż użytkownik ten przegląda treści niemal wyłącznie za pomocą urządzeń mobilnych (smartfony, tablety), absolutnym priorytetem jest przejrzystość interfejsu oraz jego pełne dostosowanie do małych ekranów. Ponadto, odbiorca oczekuje szybkiego i bezpośredniego sposobu na nawiązanie kontaktu z artystą (np. poprzez czytelne sekcje z informacjami o twórcy i linkami społecznościowymi).
+- *Odbiorca (Użytkownik końcowy)* - osoba odwiedzająca wygenerowane portfolio, reprezentująca potencjalnych klientów lub miłośników sztuki. Jej główną potrzebą jest płynne i wygodne przeglądanie galerii, ułatwione dzięki mechanizmom filtrowania prac oraz zoptymalizowanemu czasowi ładowania grafik. Ze względu na fakt, iż użytkownik ten przegląda treści głównie za pomocą urządzeń mobilnych (smartfony, tablety), istotna jest przejrzystość interfejsu oraz jego pełne dostosowanie do małych ekranów. Ponadto odbiorca oczekuje szybkiego i bezpośredniego sposobu na nawiązanie kontaktu z artystą (np. poprzez czytelne sekcje z informacjami o twórcy i linkami społecznościowymi).
 
 === Artysta <sec:artist-persona>
 
@@ -205,7 +205,7 @@ Odbiorca reprezentuje użytkownika końcowego, który odwiedza stworzone portfol
   table(
     columns: (1fr, 3fr),
     table.header([*Nazwa*], [Wybór języka]),
-    [*Warunki wstępne*], [Odbiorca znajduje się w portfolio. Językiem domyślnym jest polski; angielski zostaje włączony wyłącznie wtedy, gdy przeglądarka jest ustawiona na język angielski.],
+    [*Warunki wstępne*], [Odbiorca znajduje się w portfolio. Przy pierwszej wizycie na stronie głównej język zależy od ustawień przeglądarki, a domyślnym jest polski.],
     [*Podstawowy scenariusz interakcji*], [1. Odbiorca lokalizuje i klika przycisk wyboru języka. \
     2. System wyświetla listę dostępnych języków. \
     3. Odbiorca wybiera język. \
@@ -348,7 +348,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
 ==== PU10 - Edytowanie i usuwanie kategorii prac
 
 #figure(
-  caption: [Przypadek użycia PU10 - Edytowanie kategorii prac],
+  caption: [Przypadek użycia PU10 - Edytowanie i usuwanie kategorii prac],
   kind: table,
   table(
     columns: (1fr, 3fr),
@@ -385,17 +385,17 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
 ==== PU12 - Edytowanie i usuwanie tagów
 
 #figure(
-  caption: [Przypadek użycia PU12 - Edytowanie tagów],
+  caption: [Przypadek użycia PU12 - Edytowanie i usuwanie tagów],
   kind: table,
   table(
     columns: (1fr, 3fr),
-    table.header([*Nazwa*], [Edytowanie tagów]),
+    table.header([*Nazwa*], [Edytowanie i usuwanie tagów]),
     [*Warunki wstępne*], [Artysta jest zalogowany i istnieje co najmniej jeden tag.],
     [*Podstawowy scenariusz interakcji*], [1. Artysta przechodzi do sekcji "Kategorie" i wybiera tag.  \
     2. Artysta klika "Edytuj", zmienia dane i wybiera "Zapisz Tag".  \
     3. System waliduje dane, aktualizuje tag i wraca do listy.],
     [*Wyjątki i scenariusze alternatywne*], [*2a. Usunięcie tagu:* Artysta klika „Usuń” i potwierdza decyzję. System usuwa tag z listy oraz z prac, do których był przypisany. \ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
-    [*Warunki końcowe*], [Zmiany tagu są zapisane, a prace mają zaktualizowane informacje.],
+    [*Warunki końcowe*], [Zmiany tagu są zapisane albo tag zostaje usunięty, a prace mają zaktualizowane informacje.],
     [*Komentarze*], [---],
   ),
 ) <tab:pu12>
@@ -414,8 +414,8 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     3. Artysta aktualizuje dane główne profilu i klika "Zapisz zmiany".  \
     4. System waliduje dane główne, aktualizuje profil i wyświetla komunikat potwierdzający.  \
     5. Artysta osobno dodaje link do mediów społecznościowych. \
-    6. System waliduje wprowadzone linki, aktualizuje profil i wyświetla komunikat potwierdzający. ],
-    [*Wyjątki i scenariusze alternatywne*], [*3a/5a. Cofnięcie zmian:* Artysta klika przycisk „Cofnij zmiany”, a system przywraca zapisany stan danych profilu. \ *3b/5b. Opuszczenie strony:* Przed opuszczeniem strony z niezapisanymi zmianami system ostrzega o ich utracie. \ *4a. Błąd zdjęcia:* System informuje o zbyt dużym lub niedozwolonym pliku.
+    6. System waliduje wprowadzone link, aktualizuje profil i wyświetla komunikat potwierdzający. ],
+    [*Wyjątki i scenariusze alternatywne*], [*3a. Cofnięcie zmian:* Artysta klika przycisk „Cofnij zmiany”, a system przywraca zapisany stan danych profilu. \ *3b. Opuszczenie strony:* Przed opuszczeniem strony z niezapisanymi zmianami system ostrzega o ich utracie. \ *4a. Błąd zdjęcia:* System informuje o zbyt dużym lub niedozwolonym pliku. \ *5a. Anulowanie:* Artysta klika „Anuluj”, a system zamyka formularz linku bez zapisywania zmian.
     ],
     [*Warunki końcowe*], [Informacje artysty są zaktualizowane i widoczne dla odbiorców.],
     [*Komentarze*], [---],
@@ -445,8 +445,8 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     [*Wyjątki i scenariusze alternatywne*], [
     *3a. Brak widocznych prac ze zdjęciami:* System informuje w oknie wyboru, że brak dostępnych prac, i nie pozwala dodać kafelka. \
     *3b. Brak miejsca w siatce lub niepoprawny układ:* System uniemożliwia dodanie kafelka przekraczającego limit siatki bądź zwraca komunikat błędu walidacji przy próbie zapisu. \
-    *4a / 6a. Cofnięcie zmian:* artysta wybiera opcję cofnięcia w danej sekcji, a system przywraca ostatnio zapisany stan. \
-    *5a. Niepoprawne dane motywu:* przy błędnym formacie koloru (HEX) lub nieobsługiwanej czcionce system wyświetla błąd walidacji przy odpowiednim polu i nie zapisuje zmian. \
+    *4a / 6a. Cofnięcie zmian:* Artysta wybiera opcję cofnięcia w danej sekcji, a system przywraca ostatnio zapisany stan. \
+    *5a. Niepoprawne dane motywu:* Przy błędnym formacie koloru (HEX) lub nieobsługiwanej czcionce system wyświetla błąd walidacji przy odpowiednim polu i nie zapisuje zmian. \
     *7a. Próba opuszczenia strony z niezapisanymi zmianami:* System wyświetla okno potwierdzenia z ostrzeżeniem o utracie niezapisanych modyfikacji.
     ],
     [*Warunki końcowe*], [
