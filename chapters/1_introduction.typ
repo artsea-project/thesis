@@ -29,7 +29,3 @@ Aby zrealizować powyższy cel, zdefiniowano następujący zakres prac:
 + Zaprojektowanie interfejsu (UI/UX) - przygotowanie projektu graficznego oraz stworzenie interaktywnych makiet aplikacji.
 + Implementacja systemu - właściwe wytworzenie oprogramowania, obejmujące zaprogramowanie logiki biznesowej, bezpiecznego przechowywania danych oraz interfejsu webowego w modelu "no-code", pozwalającego na wizualne budowanie stron.
 + Przeprowadzenie testów oprogramowania - weryfikacja poprawności zaimplementowanych funkcjonalności, stabilności aplikacji oraz walidacja stworzonego rozwiązania pod kątem użyteczności i spełnienia początkowych założeń projektu.
-
-== Struktura pracy
-
-// TODO: Krótko opisz zawartość kolejnych rozdziałów.
