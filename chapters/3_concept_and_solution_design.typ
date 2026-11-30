@@ -262,7 +262,7 @@ Panel artysty znajduje się pod adresem `/admin`, a jego ekrany, opisane wcześn
 
 Dodawanie i edycja pracy korzystają z tego samego formularza, ale mają osobne adresy. Adres edycji zawiera identyfikator pracy, więc po odświeżeniu strony formularz ponownie wczytuje dane tej samej pracy. Panel ma własny układ strony, niezależny od strony publicznej. Jest on wyłączony z indeksowania przez wyszukiwarki, ponieważ jego ekrany nie powinny pojawiać się w wynikach wyszukiwania.
 
-Zdjęcia i filmy prac nie są przechowywane jako pliki na serwerze, tylko w bazie danych, dlatego aplikacja udostępnia je pod osobnymi adresami. Adres `/media/<id>` zwraca plik tylko wtedy, gdy należy on do pracy oznaczonej jako widoczna. Dzięki temu zdjęcia ukrytej pracy nie są dostępne nawet dla osoby, która zna ich bezpośredni adres. Panel korzysta z adresu `/admin/media/<id>`, który zwraca również pliki ukrytych prac, żeby artysta mógł je zobaczyć na liście prac i w formularzu edycji. Zdjęcie artysty dostępne jest pod adresem `/profile-image/<hash>`, który zawiera skrót zawartości zdjęcia, w związku z czym każda nowa wersja zdjęcia otrzymuje nowy adres. Ostatnim adresem technicznym jest `/api/health/db`, pozwalający sprawdzić, czy aplikacja ma połączenie z bazą danych.
+Zdjęcia i filmy prac nie są przechowywane jako pliki na serwerze, tylko w bazie danych, dlatego aplikacja udostępnia je pod osobnymi adresami. Adres `/media/<id>` zwraca plik tylko wtedy, gdy należy on do pracy oznaczonej jako widoczna. Dzięki temu plik ukrytej pracy nie jest zwracany pod tym adresem nawet osobie, która go zna. Panel korzysta z adresu `/admin/media/<id>`, który zwraca również pliki ukrytych prac, żeby artysta mógł je zobaczyć na liście prac i w formularzu edycji. Zdjęcie artysty dostępne jest pod adresem `/profile-image/<hash>`, który zawiera skrót zawartości zdjęcia, w związku z czym każda nowa wersja zdjęcia otrzymuje nowy adres. Ostatnim adresem technicznym jest `/api/health/db`, pozwalający sprawdzić, czy aplikacja ma połączenie z bazą danych.
 
 Jeśli odwiedzający wpisze adres, który nie istnieje, zobaczy stronę błędu w bieżącej wersji językowej z odnośnikiem do strony głównej. Taką samą stronę zobaczy po wejściu na adres ukrytej pracy, dzięki czemu nie dowie się, że praca o tym identyfikatorze w ogóle istnieje. Panel artysty ma własną stronę błędu, wyświetlaną w jego stałym wyglądzie i w języku polskim.
 
@@ -272,6 +272,36 @@ W tym podrozdziale opisano rozwiązania, które wymagały najwięcej uwagi. Pier
 
 === Przechowywanie i udostępnianie plików <sec-pliki>
 
+Zdjęcia i filmy dodane do prac przechowywane są w bazie danych. Powody tej decyzji opisano w rozdziale poświęconym stosowi technologicznemu. // TODO: po scaleniu gałęzi tech-stack zamienić na @chapter-tech-stack
+Każdy plik zapisany jest w osobnym wierszu tabeli `media`. Jego zawartość znajduje się w kolumnie typu `bytea`, który służy do przechowywania danych binarnych @postgresql-docs. W tym samym wierszu zapisane są identyfikator pracy, format pliku, jego miejsce w kolejności oraz skrót zawartości obliczony algorytmem SHA-256. Zmiany w pracy i jej plikach zapisywane są w jednej transakcji, więc jeśli zapisanie pliku się nie powiedzie, pozostałe zmiany również nie zostaną wprowadzone. Po usunięciu pracy baza danych automatycznie usuwa jej pliki.
+
+Serwery udostępniające pliki z dysku zazwyczaj same obsługują pamięć podręczną przeglądarki oraz pobieranie plików w kawałkach. Ponieważ pliki zapisane w bazie wysyła aplikacja, oba te mechanizmy trzeba było zaimplementować samodzielnie. Pierwszy zapobiega ponownemu wysłaniu plików, które przeglądarka już pobrała. Drugi jest używany przede wszystkim przy filmach, ponieważ po przewinięciu nagrania przeglądarka może pobrać tylko fragment, którego potrzebuje.
+
+Do sprawdzania, czy przeglądarka ma aktualną wersję pliku, wykorzystany jest skrót jego zawartości, który wysyłany jest wraz z plikiem w nagłówku `ETag`. Nagłówek `Cache-Control` pozwala przeglądarce zachować plik, ale przed ponownym użyciem musi ona zapytać aplikację, czy kopia jest nadal aktualna. W tym celu odsyła otrzymany skrót w nagłówku `If-None-Match` @rfc9110. Aplikacja pobiera wtedy z bazy danych tylko metadane pliku i sprawdza, czy praca, do której należy, jest widoczna. Dla ukrytej pracy zwraca kod 404. Jeśli praca jest widoczna i skróty są takie same, zwraca kod 304 i nie pobiera ponownie pliku z bazy. Przeglądarka korzysta wtedy z zapisanej kopii. Plik dodany w panelu zawsze otrzymuje nowy identyfikator, więc zawartość dostępna pod danym adresem zwykle się nie zmienia. Zmienić się może za to widoczność pracy i dlatego aplikacja sprawdza ją przy każdym takim zapytaniu.
+
+Film dodany do pracy można odtworzyć na jej stronie, w pełnoekranowym podglądzie galerii. Przeglądarka może pobierać go we fragmentach, podając w nagłówku `Range` zakres bajtów, których potrzebuje. Aplikacja zwraca wtedy wybrany fragment z kodem 206, a w nagłówku `Content-Range` podaje jego położenie i rozmiar całego pliku. Zapytanie pobierające taki fragment z bazy przedstawiono poniżej (@lst-fragment-pliku).
+
+#figure(
+  ```ts
+  const [slice] = await db
+      .select({
+          content: sql<Buffer>`substring(
+              ${media.content} from ${range.start + 1}
+              for ${range.end - range.start + 1}
+          )`,
+      })
+      .from(media)
+      .innerJoin(artPieces, eq(media.artPieceId, artPieces.artPieceId))
+      .where(isVisibleMedia(mediaId))
+  ```,
+  caption: [Pobranie z bazy danych fragmentu pliku należącego do widocznej pracy],
+) <lst-fragment-pliku>
+
+Funkcja `substring` przyjmuje numer pierwszego bajtu oraz liczbę bajtów do pobrania. W nagłówku `Range` bajty numerowane są od zera, a w funkcji `substring` od jedynki, dlatego do początku zakresu dodawane jest 1. Zakres obejmuje również ostatni podany bajt, więc 1 trzeba dodać także przy obliczaniu długości fragmentu. Przykładowo dla zakresu `bytes=0-3` zapis będzie wyglądał tak: `substring(content from 1 for 4)`. Funkcja `isVisibleMedia` zwraca warunek, który wybiera plik o podanym identyfikatorze tylko wtedy, gdy praca jest widoczna. Widoczność sprawdzana jest powtórnie w tym samym zapytaniu, które pobiera fragment pliku. Jeśli artysta ukryje pracę już po sprawdzeniu metadanych, ale przed wykonaniem tego zapytania, plik nie zostanie wysłany.
+
+Jeśli żądanego zakresu nie da się zwrócić, np. zaczyna się on za końcem pliku, aplikacja zwraca kod 416 i podaje rozmiar pliku. Przeglądarka, która pobrała już część pliku, może też przesłać jego skrót w nagłówku `If-Range` @rfc9110. Jeśli skróty się różnią, aplikacja wysyła cały plik od nowa, ponieważ fragment nowej wersji nie pasowałby do części pobranej wcześniej.
+
+Przechowywanie plików w bazie danych zwiększa jej rozmiar, a każdy wysyłany plik lub jego fragment trafia najpierw do pamięci aplikacji. Obciążenie to ograniczają limity 2 MB na plik i 20 MB na wszystkie pliki dodawane przy jednym zapisie. Z bazy danych fragmenty pobierane są tylko dla publicznego adresu `/media/<id>`. Adres `/admin/media/<id>`, z którego korzysta panel, również może zwrócić fragment pliku, ale aplikacja najpierw pobiera z bazy danych cały plik. Większość zdjęć na stronie publicznej jest też zmniejszana przez Next.js i zapisywana w osobnej pamięci podręcznej. Nie dotyczy ich opisane wcześniej sprawdzanie widoczności, dlatego po ukryciu pracy zmniejszone zdjęcia mogą być jeszcze przez pewien czas dostępne.
 
 === Zapis i zamiana kafelków w układzie Bento <sec-bento-zamiana>
 
