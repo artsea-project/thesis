@@ -4,7 +4,7 @@
 
 W poniższym rozdziale przedstawiono technologie wykorzystane do realizacji aplikacji, wraz z uzasadnieniami ich wyboru. Przy doborze narzędzi kierowano się wymaganiami projektu, prostotą wdrożenia, wykonania i utrzymania aplikacji. Istotna była również kompatybilność poszczególnych rozwiązań, możliwość współdzielenia kodu oraz znajomość technologii w zespole.
 
-=== Konteneryzacja - Docker
+=== Konteneryzacja - Docker <sec-docker>
 
 Docker jest narzędziem służącym do konteneryzacji, umożliwiającym dokładne zdefiniowane i zautomatyzowanie procesu uruchamiania aplikacji. Docker był najczęściej wskazywanym rozwiązaniem w kategorii "Cloud development" w badaniu Stack Overflow Developer Survey 2026. @stackoverflow-cloud-2026. Zdecydowano się na jego wybór, ponieważ:
 
@@ -98,4 +98,49 @@ Dodatkowo, do utrzymania wysokiego standardu kodu zdecydowano się wykorzystać 
 Za pomocą GitHub Actions zautomatyzowano uruchamianie testów oraz narzędzi ESLint i Prettier.
 Pomyślne zakończenie wszystkich kontroli było wymagane przed scaleniem proponowanych zmian z gałęzią główną.
 
-== Architektura Systemu
+== Architektura systemu
+
+=== Ogólny zarys
+
+Aplikacja jest przeznaczona dla pojedynczego artysty i uruchamiana na infrastrukturze wybranej przez użytkownika (ang. self-hosting).
+Składa się z dwóch części.
+Pierwszą z nich jest część publiczna, widoczna dla odwiedzających bez logowania.
+Drugą jest panel artysty, dostępny wyłącznie po zalogowaniu.
+Obie części obsługuje jedna instancja aplikacji, serwer Next.js, współpracujący z bazą danych PostgreSQL.
+Elementy te uruchamia Docker (sekcja @sec-docker).
+
+#figure(
+  image("../img/architecture.png", width: 100%),
+  caption: [Architektura systemu],
+) <fig-architektura>
+
+Rysunek @fig-architektura przedstawia strukturę uruchomionej aplikacji.
+Odwiedzający odwołuje się do części publicznej przez protokół HTTP(S).
+Artysta wchodzi do panelu artysty przez protokół HTTPS, a dostęp do niego wymaga logowania.
+Obie części działają w tym samym kontenerze aplikacji.
+Kontener aplikacji pobiera treści i pliki mediów z kontenera PostgreSQL za pomocą zapytań SQL.
+Kontenery aplikacji i bazy danych uruchamia Docker Compose na pojedynczym serwerze.
+Wygląd strony publicznej opisano w rozdziale @chapter-concept-and-solution-design, obejmującym warstwę stałą, warstwę zmienną oraz makiety.
+Niniejsza sekcja omawia wyłącznie warstwę systemową.
+
+// === Struktura danych
+// TODO: This seems like a good spot for the whole DB schema
+
+=== Autoryzacja panelu
+// TODO: Idk if we should keep this here
+Panel artysty jest dostępny wyłącznie dla zalogowanego artysty.
+Artysta loguje się hasłem, a biblioteka better-auth przechowuje sesje logowania w bazie danych.
+Serwer ogranicza liczbę prób logowania, aby utrudnić odgadywanie hasła.
+Konto artysty zakłada twórca instalacji.
+Pierwsze uruchomienie aplikacji jest zabezpieczone tokenem konfiguracji, bez którego nie można utworzyć konta.
+Panel jest chroniony na poziomie tras, więc żądania do jego adresów wymagają aktywnej sesji.
+
+=== Wdrożenie
+
+Aplikację wdraża się jako obraz Dockera.
+Bazę danych uruchamia się jako drugi kontener lub korzysta z usługi bazy danych dostawcy.
+Konfigurację aplikacji stanowią zmienne środowiskowe.
+Obejmują one między innymi parametry połączenia z bazą danych oraz sekret autoryzacji.
+Trasą kontrolną `/api/health/db` (ang. health check) aplikacja raportuje własny stan oraz stan połączenia z bazą danych.
+Wymagania wobec dostawcy ograniczają się do uruchomienia kontenerów oraz zapewnienia trwałego wolumenu bazy danych.
+W środowisku deweloperskim aplikacja działa poza kontenerem, a Docker Compose uruchamia wyłącznie bazę danych.
