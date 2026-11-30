@@ -1,6 +1,6 @@
 // = Wstęp i cel pracy <chapter-introduction>
 
-= Wprowadzenie
+= Wprowadzenie <chapter-introduction>
 
 Transformacja cyfrowa stała się fundamentalnym warunkiem przetrwania i rozwoju w niemal każdym sektorze gospodarki. Współczesny rozwój cyfrowy i postępująca technologizacja tworzą ogromne zapotrzebowanie na dynamiczne, nowoczesne i łatwe w użyciu strony internetowe @no-code-app-builder. Cyfryzacja pozwala, zwłaszcza małym i średnim przedsiębiorstwom, na zwiększenie efektywności operacyjnej, poprawę komunikacji z klientami oraz wzmocnienie konkurencyjności na rynku. 
 Zjawisko to jest szczególnie widoczne w branży kreatywnej i na rynku sztuki, gdzie globalna pandemia zadziałała jako katalizator nieodwracalnych zmian, przenosząc główny ciężar promocji oraz dystrybucji twórczości do środowiska cyfrowego. 
