@@ -26,7 +26,7 @@ Kroje pisma artysta wybiera z zamkniętej listy, a nie spośród wszystkich font
 
 Artysta nie ustala koloru każdego elementu strony osobno – wybiera jedynie trzy kolory bazowe, z których pozostałe odcienie wyprowadzane są automatycznie. Kolor tekstu stosowany jest w treści głównej oraz w nagłówkach, kolor tła obowiązuje na wszystkich podstronach, a kolor akcentu używany jest do wyróżnienia drobnych elementów, takich jak krótkie podpisy nad tytułami prac czy odnośniki po najechaniu na nie kursorem. Pozostałe odcienie, m.in. kolor tekstu pomocniczego czy obramowań, powstają przez zmieszanie kolorów bazowych w ustalonych proporcjach, dzięki czemu zawsze pasują do wyborów artysty. Nagłówki nie mają osobnego koloru, ponieważ od tekstu głównego odróżnia je wielkość oraz krój pisma.
 
-W panelu dostępne są również trzy gotowe motywy: „Domyślny”, „Ciemny” oraz „Jasny”. Każdy z nich to zestaw trzech kolorów bazowych oraz krojów pisma. Po wybraniu motywu pola kolorów i krojów w panelu wypełniają się automatycznie, a artysta może je następnie zmienić według własnego uznania. Motyw jest więc punktem wyjścia: artysta szybko uzyskuje spójny wygląd strony bez samodzielnego dobierania każdego parametru, a jeśli zechce, może na jego podstawie stworzyć własny zestaw ustawień. Motyw domyślny za to ma celowo stonowaną, neutralną kolorystykę, aby nie konkurowała ona z kolorami prezentowanych prac.
+W panelu dostępne są również trzy gotowe motywy: „Domyślny”, „Ciemny” oraz „Jasny-zielony”. Każdy z nich to zestaw trzech kolorów bazowych oraz krojów pisma. Po wybraniu motywu pola kolorów i krojów w panelu wypełniają się automatycznie, a artysta może je następnie zmienić według własnego uznania. Motyw jest więc punktem wyjścia: artysta szybko uzyskuje spójny wygląd strony bez samodzielnego dobierania każdego parametru, a jeśli zechce, może na jego podstawie stworzyć własny zestaw ustawień. Motyw domyślny za to ma celowo stonowaną, neutralną kolorystykę, aby nie konkurowała ona z kolorami prezentowanych prac.
 
 === Makiety części publicznej <sec-makiety-publiczne>
 
@@ -45,7 +45,7 @@ Prace ułożone są w siatce typu Bento, złożonej z kafelków o różnych rozm
 
 ==== Portfolio
 
-Strona portfolio zawiera pełną listę prac artysty. Nie pojawiają się na niej prace, które artysta oznaczył w panelu jako ukryte. Pod nagłówkiem „Moje prace.” znajdują się filtry kategorii i tagów, a poniżej karty prac oraz przycisk „Załaduj więcej” (@fig-portfolio).
+Strona portfolio zawiera pełną listę prac artysty. Nie pojawiają się na niej prace, które artysta oznaczył w panelu jako ukryte. Pod nagłówkiem „Moje prace.” znajdują się filtry kategorii i tagów, a poniżej karty prac oraz numery stron (@fig-portfolio).
 
 #figure(
   image("../img/portfolio.png", width: 100%),
@@ -54,7 +54,7 @@ Strona portfolio zawiera pełną listę prac artysty. Nie pojawiają się na nie
 
 Prace można filtrować według jednej kategorii oraz dowolnej liczby tagów. Wybranie więcej niż jednego tagu powoduje, że wyświetlane są prace oznaczone wszystkimi wybranymi tagami. Lista tagów zależy od wybranej kategorii i obejmuje tylko te, które występują w należących do niej pracach. Wybrane filtry zapisywane są w adresie strony, więc odwiedzający może przesłać komuś link do przefiltrowanej listy, a po odświeżeniu strony wybór nie zostaje utracony.
 
-Każda praca prezentowana jest w formie karty zawierającej okładkę, tytuł, rok wykonania oraz tagi. Okładką zostaje pierwsze zdjęcie ustawione przez artystę podczas dodawania pracy. Prace uporządkowane są od najnowszych według roku wykonania. Na początku widocznych jest dwanaście prac, a każde kliknięcie przycisku „Załaduj więcej” dodaje kolejne dwanaście. Odwiedzający nie musi więc przechodzić między numerowanymi stronami, tylko może wczytywać kolejne prace w tym samym widoku. Kategorie, które nie zawierają żadnej pracy, nie są wyświetlane w filtrach, a jeśli w danej kategorii nie ma żadnej pracy spełniającej wybrane filtry tagów, wyświetlany jest komunikat „Brak prac spełniających kryteria wyszukiwania”.
+Każda praca prezentowana jest w formie karty zawierającej okładkę, tytuł, rok wykonania oraz tagi. Okładką zostaje pierwsze zdjęcie ustawione przez artystę podczas dodawania pracy. Prace uporządkowane są od najnowszych według roku wykonania. Na jednej stronie mieści się dwanaście prac. Jeśli jest ich więcej, pod kartami pojawiają się numery stron oraz przyciski do przechodzenia między sąsiednimi stronami. Kategorie, które nie zawierają żadnej pracy, nie są wyświetlane w filtrach, a jeśli w danej kategorii nie ma żadnej pracy spełniającej wybrane filtry tagów, wyświetlany jest komunikat „Brak prac spełniających kryteria wyszukiwania”.
 
 Karty prac ułożone są w kolumnach, w układzie typu _masonry_, znanym m.in. z serwisu Pinterest. Zdjęcia nie są przycinane do jednego formatu. Każde z nich zostaje zmniejszone tak, aby jego szerokość odpowiadała szerokości kolumny, a wysokość wynika z proporcji zdjęcia. Karty mają więc różną wysokość i w obrębie kolumny układają się bezpośrednio jedna pod drugą. W siatce Bento na stronie głównej zdjęcie dopasowywane jest do kształtu kafelka, więc jego brzegi mogą zostać obcięte. Na stronie portfolio odwiedzający widzi całą pracę, co ma znaczenie szczególnie przy pracach o nietypowych proporcjach, np. wąskich pionowych obrazach czy panoramicznych fotografiach. W odróżnieniu od strony głównej artysta nie musi niczego tu ustawiać, a nowo dodane prace same pojawiają się w kolumnach.
 
@@ -122,7 +122,7 @@ Karta pracy w panelu różni się od karty w portfolio. Zawiera okładkę, czyli
 
 Przełącznik widoczności pozwala ukryć pracę bez jej usuwania, np. gdy artysta chce na jakiś czas zdjąć ją ze strony. Ukryta praca znika ze strony głównej i z portfolio, a jej podstrona przestaje być dostępna, ale w panelu nadal jest na liście i w każdej chwili można ją ponownie pokazać. Zmiana zapisuje się od razu po kliknięciu i nie trzeba jej dodatkowo zatwierdzać. Pod tytułem ekranu pojawia się wtedy krótki komunikat, np. „Praca została ukryta.” Przełącznik ukrytej pracy jest szary, a napis „Ukryta” jaśniejszy, więc na liście od razu widać, których prac odwiedzający nie zobaczą.
 
-Wyszukiwanie obejmuje tytuły prac oraz nazwy kategorii w wersji polskiej i angielskiej. Jeśli żadna praca nie pasuje do wpisanej frazy, zamiast kart pojawia się komunikat „Nie znaleziono prac pasujących do wyszukiwanej frazy.” Podobny komunikat wyświetlany jest wtedy, gdy artysta nie dodał jeszcze żadnej pracy. Prace ułożone są od ostatnio dodanej, więc nowa praca od razu trafia na początek listy. Na jednej stronie mieści się sześć kart, a pod nimi znajdują się numery stron i strzałki. W portfolio odwiedzający przegląda prace po kolei i doczytuje kolejne przyciskiem „Załaduj więcej”, natomiast w panelu artysta zwykle szuka jednej konkretnej pracy, dlatego łatwiej mu od razu przejść na wybraną stronę. Wpisana fraza i numer strony zapisywane są w adresie, więc po odświeżeniu wynik wyszukiwania nie znika.
+Wyszukiwanie obejmuje tytuły prac oraz nazwy kategorii w wersji polskiej i angielskiej. Jeśli żadna praca nie pasuje do wpisanej frazy, zamiast kart pojawia się komunikat „Nie znaleziono prac pasujących do wyszukiwanej frazy.” Podobny komunikat wyświetlany jest wtedy, gdy artysta nie dodał jeszcze żadnej pracy. Prace ułożone są od ostatnio dodanej, więc nowa praca od razu trafia na początek listy. Na jednej stronie mieści się sześć kart, a pod nimi znajdują się numery stron i strzałki. Numery stron znajdują się również w portfolio, ale tam na jednej stronie mieści się dwanaście prac. Wpisana fraza i numer strony zapisywane są w adresie, więc po odświeżeniu wynik wyszukiwania nie znika.
 
 ==== Dodawanie i edycja pracy
 
@@ -238,11 +238,11 @@ W tym podrozdziale przedstawiono poszczególne adresy, pod którymi dostępne s�
 
 Pozycja „Kontakt” w menu nie ma własnej podstrony. Prowadzi do adresu `/about#contact`, czyli do sekcji „Skontaktuj się ze mną.” na stronie „O mnie”, a przeglądarka od razu przewija stronę do tej sekcji. Strona pracy wskazywana jest w adresie nie przez tytuł pracy, a przez jej identyfikator. Tytuł może być pusty, ma dwie wersje językowe i artysta może go w każdej chwili zmienić, natomiast identyfikator jest stały i taki sam w obu wersjach językowych. Dzięki temu link do pracy działa również po edycji jej opisu.
 
-Część ustawień widoku zapisywana jest w parametrach adresu. Na stronie portfolio są to wybrana kategoria (`category`), wybrane tagi (`tag`, powtarzany dla każdego tagu) oraz numer strony (`page`). Przycisk „Załaduj więcej” zwiększa numer strony o jeden, a każda kolejna strona dodaje do widoku dwanaście prac. Przykładowo adres `/portfolio?category=…&tag=…&tag=…&page=2` pokazuje dwadzieścia cztery prace z wybranej kategorii, oznaczone obydwoma tagami. Ponieważ cały stan listy znajduje się w adresie, odwiedzający może przesłać komuś link do przefiltrowanej listy, a odświeżenie strony nie usuwa wybranych filtrów. W ten sam sposób zapisywane są wpisana fraza (`q`), kategoria i numer strony na liście prac w panelu artysty. Nieprawidłowy numer strony, np. litera zamiast liczby, nie powoduje błędu, tylko wyświetlenie pierwszej strony.
+Część ustawień widoku zapisywana jest w parametrach adresu. Na stronie portfolio są to wybrana kategoria (`category`), wybrane tagi (`tag`, powtarzany dla każdego tagu) oraz numer strony (`page`). Na jednej stronie wyświetlanych jest najwyżej dwanaście prac, a po zmianie filtrów odwiedzający wraca na pierwszą stronę. Przykładowo adres `/portfolio?category=…&tag=…&tag=…&page=2` pokazuje drugą stronę prac z wybranej kategorii, oznaczonych obydwoma tagami, czyli prace od trzynastej do dwudziestej czwartej. Ponieważ cały stan listy znajduje się w adresie, odwiedzający może przesłać komuś link do przefiltrowanej listy, a odświeżenie strony nie usuwa wybranych filtrów. W ten sam sposób na liście prac w panelu artysty zapisywane są wpisana fraza (`q`), filtr ukrytych prac (`hidden`) i numer strony (`page`). Nieprawidłowy numer strony, np. litera zamiast liczby, nie powoduje błędu, tylko wyświetlenie pierwszej strony.
 
 Wersja polska strony publicznej nie ma w adresie oznaczenia języka, a adresy wersji angielskiej zaczynają się od `/en`, np. `/en/portfolio` czy `/en/work/<id>`. Pozostała część adresu jest w obu wersjach taka sama, więc przełącznik języka zmienia jedynie początek adresu. Zasady wyboru języka opisano w podrozdziale @sec-wielojezycznosc. Oznaczenia języka nie mają adresy panelu artysty ani adresy techniczne.
 
-Panel artysty znajduje się pod adresem `/admin`, a jego ekrany, opisane wcześniej przy makietach, mają adresy zestawione w tabeli @tab-adresy-panelu.
+Panel artysty znajduje się pod adresem `/admin`. Adresy jego ekranów, opisanych wcześniej przy makietach, oraz stron logowania i rejestracji zestawiono w tabeli @tab-adresy-panelu.
 
 #figure(
   table(
@@ -256,12 +256,255 @@ Panel artysty znajduje się pod adresem `/admin`, a jego ekrany, opisane wcześn
     [`/admin/categories`], [Kategorie i tagi (@fig-kategorie-tagi)],
     [`/admin/appearance`], [Układ i personalizacja (@fig-uklad-personalizacja)],
     [`/admin/profile`], [Profil (@fig-profil)],
+    [`/admin/login`], [Logowanie],
+    [`/admin/first-login/<token>`], [Rejestracja (@sec-rejestracja)],
   ),
   caption: [Adresy panelu artysty],
 ) <tab-adresy-panelu>
 
 Dodawanie i edycja pracy korzystają z tego samego formularza, ale mają osobne adresy. Adres edycji zawiera identyfikator pracy, więc po odświeżeniu strony formularz ponownie wczytuje dane tej samej pracy. Panel ma własny układ strony, niezależny od strony publicznej. Jest on wyłączony z indeksowania przez wyszukiwarki, ponieważ jego ekrany nie powinny pojawiać się w wynikach wyszukiwania.
 
-Zdjęcia i filmy prac nie są przechowywane jako pliki na serwerze, tylko w bazie danych, dlatego aplikacja udostępnia je pod osobnymi adresami. Adres `/media/<id>` zwraca plik tylko wtedy, gdy należy on do pracy oznaczonej jako widoczna. Dzięki temu zdjęcia ukrytej pracy nie są dostępne nawet dla osoby, która zna ich bezpośredni adres. Panel korzysta z adresu `/admin/media/<id>`, który zwraca również pliki ukrytych prac, żeby artysta mógł je zobaczyć na liście prac i w formularzu edycji. Zdjęcie artysty dostępne jest pod adresem `/profile-image/<hash>`, który zawiera skrót zawartości zdjęcia, w związku z czym każda nowa wersja zdjęcia otrzymuje nowy adres. Ostatnim adresem technicznym jest `/api/health/db`, pozwalający sprawdzić, czy aplikacja ma połączenie z bazą danych.
+Zdjęcia i filmy prac nie są przechowywane jako pliki na serwerze, tylko w bazie danych, dlatego aplikacja udostępnia je pod osobnymi adresami. Adres `/media/<id>` zwraca plik tylko wtedy, gdy należy on do pracy oznaczonej jako widoczna. Dzięki temu plik ukrytej pracy nie jest zwracany pod tym adresem nawet osobie, która go zna. Panel korzysta z adresu `/admin/media/<id>`, który zwraca również pliki ukrytych prac, żeby artysta mógł je zobaczyć na liście prac i w formularzu edycji. Zdjęcie artysty dostępne jest pod adresem `/profile-image/<hash>`, który zawiera skrót zawartości zdjęcia, w związku z czym każda nowa wersja zdjęcia otrzymuje nowy adres. Ostatnim adresem technicznym jest `/api/health/db`, pozwalający sprawdzić, czy aplikacja ma połączenie z bazą danych.
 
 Jeśli odwiedzający wpisze adres, który nie istnieje, zobaczy stronę błędu w bieżącej wersji językowej z odnośnikiem do strony głównej. Taką samą stronę zobaczy po wejściu na adres ukrytej pracy, dzięki czemu nie dowie się, że praca o tym identyfikatorze w ogóle istnieje. Panel artysty ma własną stronę błędu, wyświetlaną w jego stałym wyglądzie i w języku polskim.
+
+== Wybrane rozwiązania projektowe <sec-rozwiazania>
+
+W tym podrozdziale opisano rozwiązania, które wymagały najwięcej uwagi. Pierwsze z nich dotyczy plików prac, które przechowywane są w bazie danych, więc aplikacja musi sama przesyłać je do przeglądarki (@sec-pliki). Następnie opisano, jak zapisywany jest układ Bento i w jaki sposób kafelki zamieniają się w nim miejscami (@sec-bento-zamiana). W podrozdziale @sec-masonry wyjaśniono, jak karty prac rozmieszczane są w kolumnach portfolio, a na końcu opisano rejestrację artysty za pomocą linku z tokenem (@sec-rejestracja). Zamieszczone fragmenty kodu zostały skrócone i sformatowane na potrzeby pracy.
+
+=== Przechowywanie i udostępnianie plików <sec-pliki>
+
+Zdjęcia i filmy dodane do prac przechowywane są w bazie danych. Powody tej decyzji opisano w rozdziale poświęconym stosowi technologicznemu. // TODO: po scaleniu gałęzi tech-stack zamienić na @chapter-tech-stack
+Każdy plik zapisany jest w osobnym wierszu tabeli `media`. Jego zawartość znajduje się w kolumnie typu `bytea`, który służy do przechowywania danych binarnych @postgresql-docs. W tym samym wierszu zapisane są identyfikator pracy, format pliku, jego miejsce w kolejności oraz skrót zawartości obliczony algorytmem SHA-256. Zmiany w pracy i jej plikach zapisywane są w jednej transakcji, więc jeśli zapisanie pliku się nie powiedzie, pozostałe zmiany również nie zostaną wprowadzone. Po usunięciu pracy baza danych automatycznie usuwa jej pliki.
+
+Serwery udostępniające pliki z dysku zazwyczaj same obsługują pamięć podręczną przeglądarki oraz pobieranie plików w kawałkach. Ponieważ pliki zapisane w bazie wysyła aplikacja, oba te mechanizmy trzeba było zaimplementować samodzielnie. Pierwszy zapobiega ponownemu wysłaniu plików, które przeglądarka już pobrała. Drugi jest używany przede wszystkim przy filmach, ponieważ po przewinięciu nagrania przeglądarka może pobrać tylko fragment, którego potrzebuje.
+
+Do sprawdzania, czy przeglądarka ma aktualną wersję pliku, wykorzystany jest skrót jego zawartości, który wysyłany jest wraz z plikiem w nagłówku `ETag`. Nagłówek `Cache-Control` pozwala przeglądarce zachować plik, ale przed ponownym użyciem musi ona zapytać aplikację, czy kopia jest nadal aktualna. W tym celu odsyła otrzymany skrót w nagłówku `If-None-Match` @rfc9110. Aplikacja pobiera wtedy z bazy danych tylko metadane pliku, a w przypadku publicznego adresu `/media/<id>` sprawdza też, czy praca, do której należy plik, jest widoczna. Jeśli jest ukryta, zwraca kod 404. Jeśli praca jest widoczna i skróty są takie same, zwraca kod 304 i nie pobiera ponownie pliku z bazy. Przeglądarka korzysta wtedy z zapisanej kopii. Plik dodany w panelu zawsze otrzymuje nowy identyfikator, więc zawartość dostępna pod danym adresem zwykle się nie zmienia. Zmienić się może za to widoczność pracy i dlatego aplikacja sprawdza ją przy każdym takim zapytaniu.
+
+Film dodany do pracy można odtworzyć na jej stronie, w pełnoekranowym podglądzie galerii. Przeglądarka może pobierać go we fragmentach, podając w nagłówku `Range` zakres bajtów, których potrzebuje. Aplikacja zwraca wtedy wybrany fragment z kodem 206, a w nagłówku `Content-Range` podaje jego położenie i rozmiar całego pliku. Zapytanie pobierające taki fragment z bazy przedstawiono poniżej (@lst-fragment-pliku).
+
+#figure(
+  ```ts
+  const [slice] = await db
+      .select({
+          content: sql<Buffer>`substring(
+              ${media.content} from ${range.start + 1}
+              for ${range.end - range.start + 1}
+          )`,
+      })
+      .from(media)
+      .innerJoin(artPieces, eq(media.artPieceId, artPieces.artPieceId))
+      .where(isVisibleMedia(mediaId))
+  ```,
+  caption: [Pobranie z bazy danych fragmentu pliku należącego do widocznej pracy],
+) <lst-fragment-pliku>
+
+Funkcja `substring` przyjmuje numer pierwszego bajtu oraz liczbę bajtów do pobrania. W nagłówku `Range` bajty numerowane są od zera, a w funkcji `substring` od jedynki, dlatego do początku zakresu dodawane jest 1. Zakres obejmuje również ostatni podany bajt, więc 1 trzeba dodać także przy obliczaniu długości fragmentu. Przykładowo dla zakresu `bytes=0-3` zapis będzie wyglądał tak: `substring(content from 1 for 4)`. Funkcja `isVisibleMedia` zwraca warunek, który wybiera plik o podanym identyfikatorze tylko wtedy, gdy praca jest widoczna. Widoczność sprawdzana jest powtórnie w tym samym zapytaniu, które pobiera fragment pliku. Jeśli artysta ukryje pracę już po sprawdzeniu metadanych, ale przed wykonaniem tego zapytania, plik nie zostanie wysłany.
+
+Jeśli żądanego zakresu nie da się zwrócić, np. zaczyna się on za końcem pliku, aplikacja zwraca kod 416 i podaje rozmiar pliku. Przeglądarka, która pobrała już część pliku, może też przesłać jego skrót w nagłówku `If-Range` @rfc9110. Jeśli skróty się różnią, aplikacja wysyła cały plik od nowa, ponieważ fragment nowej wersji nie pasowałby do części pobranej wcześniej.
+
+Przechowywanie plików w bazie danych zwiększa jej rozmiar, a każdy wysyłany plik lub jego fragment trafia najpierw do pamięci aplikacji. Obciążenie to ograniczają limity 2 MB na plik i 20 MB na wszystkie pliki dodawane przy jednym zapisie. Z bazy danych fragmenty pobierane są tylko dla publicznego adresu `/media/<id>`. Adres `/admin/media/<id>`, z którego korzysta panel, również może zwrócić fragment pliku, ale aplikacja najpierw pobiera z bazy danych cały plik. Większość zdjęć na stronie publicznej jest też zmniejszana przez Next.js i zapisywana w osobnej pamięci podręcznej. Przy wysyłaniu zapisanej kopii widoczność pracy nie jest sprawdzana, dlatego po ukryciu pracy zmniejszone zdjęcia mogą być jeszcze przez pewien czas dostępne.
+
+=== Zapis i zamiana kafelków w układzie Bento <sec-bento-zamiana>
+
+Działanie edytora oraz dane zapisywane dla każdego kafelka opisano w podrozdziale @sec-bento. W tym podrozdziale przedstawiono, jak aplikacja zapisuje układ i zamienia kafelki miejscami. Układ jest zapisany w tabeli ustawień strony, w jednej kolumnie typu `jsonb`, który służy do przechowywania danych w formacie JSON @postgresql-docs. Strona główna i edytor zawsze odczytują cały układ, a każdy zapis zastępuje go nową wersją, więc kafelków nie trzeba było umieszczać w osobnej tabeli. Baza danych nie sprawdza jednak, czy identyfikatory zapisane w układzie wskazują istniejące prace i zdjęcia, ponieważ nie można dla nich ustawić kluczy obcych. Po usunięciu pracy jej kafelek zostaje w zapisanym układzie, dlatego poprawność danych musi sprawdzać aplikacja.
+
+Układ sprawdzany jest zarówno przy odczycie, jak i przy zapisie. W obu przypadkach używana jest funkcja `normalizeBentoLayout`, która osobno sprawdza wersję na komputery i wersję na telefony. Jej główną część przedstawiono poniżej (@lst-normalizacja-ukladu).
+
+#figure(
+  ```ts
+  const kept: BentoLayoutItem[] = []
+  for (const candidate of readItems(layout)) {
+      if (!isLayoutItem(candidate, grid)) continue
+      if (kept.some((item) =>
+          item.tileId === candidate.tileId || overlaps(item, candidate)
+      )) {
+          continue
+      }
+      kept.push(pickLayoutItem(candidate))
+  }
+  return kept
+  ```,
+  caption: [Pomijanie niepoprawnych kafelków w funkcji `normalizeBentoLayout`],
+) <lst-normalizacja-ukladu>
+
+Funkcja `isLayoutItem` sprawdza format identyfikatorów oraz to, czy kafelek ma dozwolony rozmiar i mieści się w siatce. Następnie kafelek porównywany jest z tymi, które zostały już przyjęte. Jeśli ma taki sam identyfikator jak jeden z nich albo na niego nachodzi, jest pomijany. Funkcja `pickLayoutItem` kopiuje tylko pola używane przez aplikację, więc dodatkowe dane nie trafiają do wyniku.
+
+Przy odczycie niepoprawny kafelek nie jest wyświetlany, a pozostałe działają normalnie. Na stronie głównej pomijane są też kafelki, których praca została usunięta lub ukryta albo których zdjęcie zostało usunięte lub nie należy do wybranej pracy. Edytor pokazuje kafelki ukrytych prac, ale pomija te, których praca lub zdjęcie już nie istnieją. Pominięte w edytorze kafelki znikają z bazy danych, gdy artysta zapisze zmieniony układ. Zapis działa inaczej. Serwer porównuje liczbę kafelków przed sprawdzeniem i po nim, a jeśli choć jeden został pominięty, odrzuca cały układ. Dzięki temu nie zapisze układu, z którego podczas sprawdzania usunięto część kafelków. Dopiero potem serwer wykonuje pozostałe sprawdzenia opisane w podrozdziale @sec-bento.
+
+Oddzielnego rozwiązania wymagała zamiana kafelków o różnych rozmiarach. Gdy artysta upuszcza kafelek na inne, aplikacja znajduje wszystkie kafelki, które zostałyby przez niego zasłonięte, i traktuje je jako jedną grupę. Wyznacza najmniejszy prostokąt, który obejmuje całą grupę, i porównuje jego położenie z miejscem, z którego przeciągnięto kafelek. Jeśli kafelek i grupa stykają się bokami, zaczynają się w tym samym wierszu i mają taką samą wysokość, zamieniają się kolejnością, nawet gdy mają różną szerokość. Tak samo działa to w pionie dla kafelka i grupy o tej samej szerokości, które zaczynają się w tej samej kolumnie. Oba przykłady na rysunku poniżej przedstawiają zamianę w poziomie (@fig-zamiana-kafelkow). W pierwszym kafelek A zamienia się miejscami z grupą złożoną z kafelków B i C. W drugim kafelek A jest dwa razy szerszy od B, dlatego po zamianie przesuwa się tylko o jedno pole, a kafelek D pozostaje na swoim miejscu.
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false)
+    let pole = 1.15cm
+    let siatka(kolumny, wiersze, ..kafelki) = box(
+      width: kolumny * pole,
+      height: wiersze * pole,
+      for (x, y, w, h, nazwa, kolor) in kafelki.pos() {
+        place(top + left, dx: x * pole, dy: y * pole, box(
+          width: w * pole,
+          height: h * pole,
+          inset: 2pt,
+          rect(width: 100%, height: 100%, radius: 3pt, stroke: 0.6pt, fill: kolor,
+            align(center + horizon, nazwa)),
+        ))
+      },
+    )
+    let a = luma(185)
+    let b = luma(235)
+    grid(
+      columns: (auto, auto, auto, auto),
+      column-gutter: 14pt,
+      row-gutter: 14pt,
+      align: center + horizon,
+      [1.],
+      siatka(2, 2, (0, 0, 1, 2, [A], a), (1, 0, 1, 1, [B], b), (1, 1, 1, 1, [C], b)),
+      $arrow.r$,
+      siatka(2, 2, (1, 0, 1, 2, [A], a), (0, 0, 1, 1, [B], b), (0, 1, 1, 1, [C], b)),
+      [2.],
+      siatka(4, 1, (0, 0, 2, 1, [A], a), (2, 0, 1, 1, [B], b), (3, 0, 1, 1, [D], white)),
+      $arrow.r$,
+      siatka(4, 1, (1, 0, 2, 1, [A], a), (0, 0, 1, 1, [B], b), (3, 0, 1, 1, [D], white)),
+    )
+  },
+  kind: image,
+  caption: [Przykłady zamiany kafelków, po lewej układ przed przeciągnięciem kafelka A, a po prawej po jego upuszczeniu],
+) <fig-zamiana-kafelkow>
+
+W pozostałych przypadkach lewy górny róg kafelka trafia w miejsce lewego górnego rogu grupy, a lewy górny róg grupy w miejsce, z którego przeciągnięto kafelek. W każdym przypadku kafelki należące do grupy przesuwane są o tę samą odległość, więc ich ułożenie względem siebie się nie zmienia. Na końcu aplikacja sprawdza, czy wszystkie kafelki mieszczą się w siatce i na siebie nie nachodzą. Jeśli tak nie jest, układ się nie zmienia, a przeciągnięty kafelek wraca na swoje miejsce. Położenie i nakładanie się kafelków sprawdzają w edytorze i na serwerze te same funkcje, więc w obu miejscach obowiązują te same zasady.
+
+Baza danych nie usuwa kafelka razem z pracą, więc jego dane pozostają w układzie, dopóki artysta nie zapisze w edytorze nowej wersji. Kafelek usuniętej pracy może też trafić do bazy, jeśli praca zostanie usunięta między sprawdzeniem układu a jego zapisem. W obu przypadkach aplikacja pomija go przy odczycie, więc pozostałe kafelki nadal się wyświetlają, a w jego miejscu może być widoczne puste pole. Kafelki można by przechowywać w osobnej tabeli z kluczami obcymi i wtedy baza sama usuwałaby te, których praca lub zdjęcie już nie istnieją. Wymagałoby to jednak zmiany sposobu odczytu i zapisu układu, a puste pole na stronie nadal by pozostawało.
+
+=== Układ masonry w portfolio <sec-masonry>
+
+Wygląd kart na stronie portfolio opisano przy jej makiecie (@fig-portfolio). Okładki nie są przycinane, więc karty mają różną wysokość. Gdyby przydzielać je do kolumn po kolei, jedna z kolumn mogłaby być znacznie dłuższa od pozostałych. Dlatego przy wyborze kolumny aplikacja bierze pod uwagę wysokość kart, które już się w niej znajdują. Ponieważ karty rozkładane są na serwerze, zanim przeglądarka pobierze zdjęcia, aplikacja musi znać wcześniej proporcje okładek.
+
+Wymiary okładki odczytywane są z informacji zapisanych w jej pliku, bez dekodowania całego obrazu. Jeśli nie uda się ich odczytać, aplikacja traktuje okładkę jak kwadratową. Odczytane wymiary trafiają do pamięci podręcznej i są przypisane do identyfikatora pliku oraz skrótu jego zawartości, opisanego w podrozdziale @sec-pliki. Aby odczytać wymiary, trzeba pobrać z bazy danych cały plik, ale aplikacja robi to tylko wtedy, gdy nie ma ich jeszcze w pamięci podręcznej. Na podstawie wymiarów przeglądarka rezerwuje również miejsce na okładkę, więc karty nie przesuwają się podczas wczytywania zdjęć.
+
+Karty rozkładane są w tej samej kolejności, w jakiej uporządkowane są prace, czyli od najnowszych. Każda z nich trafia do kolumny, która jest w danym momencie najniższa. Fragment kodu odpowiedzialny za wybór kolumny przedstawiono poniżej (@lst-masonry).
+
+#block(breakable: false)[#figure(
+  ```ts
+  for (const item of items) {
+      const shortest = heights.indexOf(Math.min(...heights))
+      columns[shortest].push(item)
+      heights[shortest] +=
+          item.height / item.width + PORTFOLIO_CARD_TEXT_HEIGHT
+  }
+  ```,
+  caption: [Rozmieszczanie kart portfolio w kolumnach],
+) <lst-masonry>]
+
+W tablicy `heights` zapisane są oszacowane wysokości kolumn, które na początku wynoszą zero. Jeśli kilka kolumn ma taką samą wysokość, wybierana jest pierwsza od lewej. Wszystkie kolumny mają jednakową szerokość, więc do ich porównania nie są potrzebne wymiary w pikselach. Wystarczy podzielić wysokość okładki przez jej szerokość. Przykładowo dla okładki o wymiarach 1200 × 900 pikseli wynik to 0,75, co oznacza, że na stronie jej wysokość będzie równa 75% szerokości kolumny. Do wyniku dodawana jest stała `PORTFOLIO_CARD_TEXT_HEIGHT` o wartości 0,18, która w przybliżeniu odpowiada wysokości podpisu pod okładką. Obliczona wysokość jest szacunkowa, ponieważ podpisy mogą mieć różną długość, a odstępy między kartami nie są brane pod uwagę.
+
+Na rysunku poniżej pokazano rozmieszczenie sześciu kart w trzech kolumnach (@fig-masonry). Wysokość okładek na trzech pierwszych kartach wynosi odpowiednio 1,25; 0,75 i 1 szerokości kolumny. Każda z tych kart trafia do innej kolumny, a po dodaniu podpisów wysokości kolumn wynoszą 1,43; 0,93 i 1,18. Najniższa jest druga kolumna, dlatego karta 4 zostaje umieszczona pod kartą 2. W ten sam sposób wybierane są miejsca dla kart 5 i 6.
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false)
+    let szer = 1.5cm
+    let odstep = 0.25cm
+    let podpis = 0.18 * szer
+    let karta(nr, proporcja, nowa: false) = block(width: szer, above: 0pt, below: 0pt, {
+      rect(
+        width: 100%,
+        height: proporcja * szer,
+        radius: 2pt,
+        fill: if nowa { white } else { luma(225) },
+        stroke: if nowa { (thickness: 0.8pt, dash: "dashed") } else { 0.6pt },
+        align(center + horizon, str(nr)),
+      )
+      v(podpis, weak: false)
+    })
+    let uklad(..kolumny) = grid(
+      columns: (szer,) * 3,
+      column-gutter: odstep,
+      row-gutter: 0pt,
+      align: top,
+      ..kolumny.pos().map(karty => stack(dir: ttb, ..karty)),
+    )
+    grid(
+      columns: (auto, auto, auto),
+      column-gutter: 20pt,
+      row-gutter: 0pt,
+      align: (top, horizon, top),
+      uklad(
+        (karta(1, 1.25),),
+        (karta(2, 0.75), karta(4, 0.75, nowa: true)),
+        (karta(3, 1.0),),
+      ),
+      $arrow.r$,
+      uklad(
+        (karta(1, 1.25), karta(6, 0.75)),
+        (karta(2, 0.75), karta(4, 0.75)),
+        (karta(3, 1.0), karta(5, 1.0)),
+      ),
+    )
+  },
+  kind: image,
+  caption: [Wybór kolumny dla karty 4 (po lewej) i końcowe rozmieszczenie sześciu kart (po prawej)],
+) <fig-masonry>
+
+Liczba kolumn zależy od szerokości okna przeglądarki. Na ekranach węższych niż 768 pikseli karty ułożone są w jednej kolumnie, od 768 pikseli w dwóch, a od 1024 pikseli w trzech. Podczas rozkładania kart serwer nie zna szerokości okna, dlatego przygotowuje wszystkie trzy układy, a style CSS pokazują tylko ten, który do niej pasuje. Dzięki temu po wczytaniu strony lub zmianie szerokości okna przeglądarka nie musi ponownie przydzielać kart do kolumn za pomocą JavaScriptu. Każda karta występuje przez to w kodzie HTML trzy razy, ale na jednej stronie portfolio znajduje się najwyżej dwanaście prac, więc liczba dodatkowych elementów jest ograniczona.
+
+=== Rejestracja za pomocą linku z tokenem <sec-rejestracja>
+
+W aplikacji może istnieć tylko jedno konto, dlatego artysta loguje się samym hasłem. Większy nacisk położono na bezpieczne utworzenie tego konta. Strona może być publicznie dostępna, zanim artysta się zarejestruje, więc bez dodatkowego zabezpieczenia konto mógłby założyć ktoś inny. Aplikacja nie wysyła wiadomości e-mail, dlatego link do rejestracji tworzony jest za pomocą polecenia uruchamianego na serwerze. Kolejne kroki artysty opisano w przypadku użycia PU4. // TODO: po scaleniu gałęzi methodology dodać odwołanie do @tab:pu4
+Na rysunku poniżej przedstawiono działanie rejestracji od strony aplikacji (@fig-rejestracja).
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
+    set text(size: 9pt)
+    let krok(tresc) = rect(width: 6.4cm, inset: 6pt, radius: 3pt, stroke: 0.6pt, fill: luma(235), align(center, tresc))
+    let wynik(tresc) = rect(width: 5cm, inset: 6pt, radius: 3pt, stroke: (thickness: 0.6pt, dash: "dashed"), align(center, tresc))
+    let dol = $arrow.b$
+    let bok = $arrow.r$
+    grid(
+      columns: (auto, auto, auto),
+      column-gutter: 8pt,
+      row-gutter: 5pt,
+      align: center + horizon,
+      krok[Utworzenie tokenu i linku na serwerze], [], [],
+      dol, [], [],
+      krok[Otworzenie linku i sprawdzenie tokenu], bok, wynik[Strona błędu lub logowania],
+      dol, [], [],
+      krok[Wysłanie formularza rejestracji], [], [],
+      dol, [], [],
+      krok[Ponowne sprawdzenie tokenu i danych], bok, wynik[Komunikat o błędzie],
+      dol, [], [],
+      krok[Utworzenie konta w jednej transakcji], [], [],
+      dol, [], [],
+      krok[Usunięcie pliku z tokenem], [], [],
+      dol, [], [],
+      krok[Próba zalogowania artysty], bok, wynik[Strona logowania],
+      dol, [], [],
+      krok[Panel artysty], [], [],
+    )
+  },
+  kind: image,
+  caption: [Przebieg rejestracji, linią przerywaną oznaczono wyniki nieudanego sprawdzenia lub logowania],
+) <fig-rejestracja>
+
+Polecenie `npm run auth:first-login` losuje 32 bajty za pomocą funkcji `randomBytes` @nodejs-crypto-docs i zapisuje je w formacie `base64url` jako token złożony z 43 znaków. Format ten używa tylko znaków, które można umieścić w adresie strony bez dodatkowego kodowania. Token zapisywany jest w pliku na serwerze, a polecenie wyświetla link `/admin/first-login/<token>` wraz z adresem strony. Token nie trafia do bazy danych, więc nie można go z niej odczytać. Jeśli polecenie zostanie uruchomione ponownie przed rejestracją, a plik nadal istnieje, link będzie zawierał ten sam token.
+
+Po otworzeniu linku aplikacja sprawdza najpierw format tokenu. Jeśli jest nieprawidłowy, wyświetla stronę błędu. Gdy format jest poprawny, ale rejestracja została już zakończona, przekierowuje na stronę logowania. W pozostałych przypadkach porównuje token z linku z tokenem zapisanym w pliku. Jeśli są takie same, wyświetla formularz, a w przeciwnym wypadku stronę błędu. Samo otworzenie linku nie unieważnia tokenu, więc przed rejestracją artysta może otworzyć go ponownie. Sposób porównywania tokenów przedstawiono poniżej (@lst-token).
+
+#block(breakable: false)[#figure(
+  ```ts
+  const candidateBuffer = Buffer.from(candidate)
+  const expectedBuffer = Buffer.from(expected)
+  return (
+      candidateBuffer.length === expectedBuffer.length &&
+      timingSafeEqual(candidateBuffer, expectedBuffer)
+  )
+  ```,
+  caption: [Porównanie tokenu z linku z tokenem zapisanym na serwerze],
+) <lst-token>]
+
+Zwykłe porównanie może zakończyć się już na pierwszym znaku, który się różni. Na podstawie czasu odpowiedzi ktoś mógłby więc próbować ustalić, jaka część tokenu jest poprawna. Czas działania funkcji `timingSafeEqual` nie zależy od tego, które znaki się różnią @nodejs-crypto-docs. Funkcja wymaga danych o tej samej długości, dlatego wcześniej porównywana jest ich długość.
+
+Ponieważ żądanie z danymi formularza można wysłać bez otwierania strony rejestracji, token przesyłany jest razem z formularzem i sprawdzany ponownie na serwerze. Przed sprawdzeniem aplikacja zakłada blokadę w bazie danych (ang. _advisory lock_) @postgresql-docs, dzięki której równoczesne próby rejestracji wykonywane są po kolei. Z tej samej blokady korzysta polecenie tworzące link. Jeśli konto już istnieje albo token lub dane z formularza są nieprawidłowe, aplikacja wyświetla komunikat o błędzie. W przeciwnym wypadku w jednej transakcji tworzy konto, zapisuje podaną nazwę artysty w profilu i oznacza rejestrację jako zakończoną. Jeśli któraś z tych operacji się nie uda, wszystkie zmiany zostaną cofnięte. Ograniczenia w bazie danych dodatkowo uniemożliwiają zapisanie drugiego użytkownika. Po zakończeniu transakcji aplikacja usuwa plik z tokenem i próbuje zalogować artystę. Jeżeli logowanie się nie powiedzie, konto pozostaje zapisane w bazie, a artysta zostaje przekierowany na stronę logowania.
+
+Umieszczenie tokenu w adresie pomaga w rejestracji, ponieważ artysta nie musi go przepisywać. Adres może jednak zostać zapisany w historii przeglądarki lub logach serwera. Strona rejestracji nie pozwala przeglądarce przekazywać go innym stronom w nagłówku `Referer` i informuje wyszukiwarki, że nie należy jej indeksować. Token nie wygasa po określonym czasie, więc do zakończenia rejestracji link trzeba chronić tak jak hasło. Później nie pozwala on założyć kolejnego konta, nawet jeśli nie uda się usunąć pliku z tokenem, bo informacja o zakończeniu rejestracji jest zapisana w bazie danych.
