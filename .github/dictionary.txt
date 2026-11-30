@@ -46,3 +46,8 @@ UBS
 iteracyjno
 refaktoryzacja
 samodokumentujący
+Obslugi
+PU
+MP
+fr
+pt

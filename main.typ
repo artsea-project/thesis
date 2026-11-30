@@ -19,9 +19,9 @@
   code-theme: read("_code.tmTheme", encoding: none),
   bibliography-style: read("_iso690-numeric.csl", encoding: none),
   bibliography-source: read("_bibliography.bib", encoding: none),
-  // appendices: [
-  //   #include "appendices/A_appendix.typ"
-  // ],
+  appendices: [
+    #include "appendices/A_appendix.typ"
+  ],
 )
 
 #include "chapters/1_introduction.typ"
