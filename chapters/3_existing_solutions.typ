@@ -1,5 +1,7 @@
 = Analiza istniejących rozwiązań (Benjamin Jurewicz) <chapter-existing-solutions>
 
+W rozdziale @chapter-introduction określono problematykę niniejszej pracy. Artyści, studenci uczelni artystycznych i małe galerie potrzebują profesjonalnej obecności w sieci, jednak brak umiejętności programistycznych uniemożliwia im samodzielne zbudowanie witryny, a koszty zatrudnienia programistów stanowią barierę wejścia dla niezależnych twórców. Alternatywa w postaci rozproszonych profili w mediach społecznościowych prowadzi z kolei do niespójnego wizerunku. Odpowiedzią na te trudności mają być narzędzia typu "no-code", dlatego w niniejszym rozdziale przeanalizowano istniejące rozwiązania tego rodzaju pod kątem potrzeb artysty budującego portfolio internetowe. Wynikiem analizy jest wskazanie luki, której wypełnienie stanowi cel proponowanego systemu.
+
 == Dostępne rozwiązania
 
 === Canva Websites
