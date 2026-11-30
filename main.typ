@@ -30,5 +30,6 @@
 #include "chapters/3_existing_solutions.typ"
 #include "chapters/tech_stack_and_architecture.typ"
 #include "chapters/3_concept_and_solution_design.typ"
+#include "chapters/hosts.typ"
 #include "chapters/5_results.typ"
 #include "chapters/6_summary.typ"
