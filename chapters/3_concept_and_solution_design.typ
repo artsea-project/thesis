@@ -447,3 +447,62 @@ Na rysunku poniżej pokazano rozmieszczenie sześciu kart w trzech kolumnach (@f
 Liczba kolumn zależy od szerokości okna przeglądarki. Na ekranach węższych niż 768 pikseli karty ułożone są w jednej kolumnie, od 768 pikseli w dwóch, a od 1024 pikseli w trzech. Podczas rozkładania kart serwer nie zna szerokości okna, dlatego przygotowuje wszystkie trzy układy, a style CSS pokazują tylko ten, który do niej pasuje. Dzięki temu po wczytaniu strony lub zmianie szerokości okna przeglądarka nie musi ponownie przydzielać kart do kolumn za pomocą JavaScriptu. Każda karta występuje przez to w kodzie HTML trzy razy, ale na jednej stronie portfolio znajduje się najwyżej dwanaście prac, więc liczba dodatkowych elementów jest ograniczona.
 
 === Rejestracja za pomocą linku z tokenem <sec-rejestracja>
+
+W aplikacji może istnieć tylko jedno konto, dlatego artysta loguje się samym hasłem. Większy nacisk położono na bezpieczne utworzenie tego konta. Strona może być publicznie dostępna, zanim artysta się zarejestruje, więc bez dodatkowego zabezpieczenia konto mógłby założyć ktoś inny. Aplikacja nie wysyła wiadomości e-mail, dlatego link do rejestracji tworzony jest za pomocą polecenia uruchamianego na serwerze. Kolejne kroki artysty opisano w przypadku użycia PU4. // TODO: po scaleniu gałęzi methodology dodać odwołanie do @tab:pu4
+Na rysunku poniżej przedstawiono działanie rejestracji od strony aplikacji (@fig-rejestracja).
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
+    set text(size: 9pt)
+    let krok(tresc) = rect(width: 6.4cm, inset: 6pt, radius: 3pt, stroke: 0.6pt, fill: luma(235), align(center, tresc))
+    let wynik(tresc) = rect(width: 5cm, inset: 6pt, radius: 3pt, stroke: (thickness: 0.6pt, dash: "dashed"), align(center, tresc))
+    let dol = $arrow.b$
+    let bok = $arrow.r$
+    grid(
+      columns: (auto, auto, auto),
+      column-gutter: 8pt,
+      row-gutter: 5pt,
+      align: center + horizon,
+      krok[Utworzenie tokenu i linku na serwerze], [], [],
+      dol, [], [],
+      krok[Otworzenie linku i sprawdzenie tokenu], bok, wynik[Strona błędu lub logowania],
+      dol, [], [],
+      krok[Wysłanie formularza rejestracji], [], [],
+      dol, [], [],
+      krok[Ponowne sprawdzenie tokenu i danych], bok, wynik[Komunikat o błędzie],
+      dol, [], [],
+      krok[Utworzenie konta w jednej transakcji], [], [],
+      dol, [], [],
+      krok[Usunięcie pliku z tokenem], [], [],
+      dol, [], [],
+      krok[Próba zalogowania artysty], bok, wynik[Strona logowania],
+      dol, [], [],
+      krok[Panel artysty], [], [],
+    )
+  },
+  kind: image,
+  caption: [Przebieg rejestracji, linią przerywaną oznaczono wyniki nieudanego sprawdzenia lub logowania],
+) <fig-rejestracja>
+
+Polecenie `npm run auth:first-login` losuje 32 bajty za pomocą funkcji `randomBytes` @nodejs-crypto-docs i zapisuje je w formacie base64url jako token złożony z 43 znaków. Format ten używa tylko znaków, które można umieścić w adresie strony bez dodatkowego kodowania. Token zapisywany jest w pliku na serwerze, a polecenie wyświetla link `/admin/first-login/<token>` wraz z adresem strony. Token nie trafia do bazy danych, więc nie można go z niej odczytać. Jeśli polecenie zostanie uruchomione ponownie przed rejestracją, a plik nadal istnieje, link będzie zawierał ten sam token.
+
+Po otworzeniu linku aplikacja sprawdza najpierw format tokenu. Jeśli jest nieprawidłowy, wyświetla stronę błędu. Gdy format jest poprawny, ale rejestracja została już zakończona, przekierowuje na stronę logowania. W pozostałych przypadkach porównuje token z linku z tokenem zapisanym w pliku. Jeśli są takie same, wyświetla formularz, a w przeciwnym wypadku stronę błędu. Samo otworzenie linku nie unieważnia tokenu, więc przed rejestracją artysta może otworzyć go ponownie. Sposób porównywania tokenów przedstawiono poniżej (@lst-token).
+
+#block(breakable: false)[#figure(
+  ```ts
+  const candidateBuffer = Buffer.from(candidate)
+  const expectedBuffer = Buffer.from(expected)
+  return (
+      candidateBuffer.length === expectedBuffer.length &&
+      timingSafeEqual(candidateBuffer, expectedBuffer)
+  )
+  ```,
+  caption: [Porównanie tokenu z linku z tokenem zapisanym na serwerze],
+) <lst-token>]
+
+Zwykłe porównanie może zakończyć się już na pierwszym znaku, który się różni. Na podstawie czasu odpowiedzi ktoś mógłby więc próbować ustalić, jaka część tokenu jest poprawna. Czas działania funkcji `timingSafeEqual` nie zależy od tego, które znaki się różnią @nodejs-crypto-docs. Funkcja wymaga danych o tej samej długości, dlatego wcześniej porównywana jest ich długość.
+
+Ponieważ żądanie z danymi formularza można wysłać bez otwierania strony rejestracji, token przesyłany jest razem z formularzem i sprawdzany ponownie na serwerze. Przed sprawdzeniem aplikacja zakłada blokadę w bazie danych (ang. _advisory lock_) @postgresql-docs, dzięki której równoczesne próby rejestracji wykonywane są po kolei. Z tej samej blokady korzysta polecenie tworzące link. Jeśli konto już istnieje albo token lub dane z formularza są nieprawidłowe, aplikacja wyświetla komunikat o błędzie. W przeciwnym wypadku w jednej transakcji tworzy konto, zapisuje podaną nazwę artysty w profilu i oznacza rejestrację jako zakończoną. Jeśli któraś z tych operacji się nie uda, wszystkie zmiany zostaną cofnięte. Ograniczenia w bazie danych dodatkowo uniemożliwiają zapisanie drugiego użytkownika. Po zakończeniu transakcji aplikacja usuwa plik z tokenem i próbuje zalogować artystę. Jeżeli logowanie się nie powiedzie, konto pozostaje zapisane w bazie, a artysta zostaje przekierowany na stronę logowania.
+
+Umieszczenie tokenu w adresie pomaga w rejestracji, ponieważ artysta nie musi go przepisywać. Adres może jednak zostać zapisany w historii przeglądarki lub logach serwera. Strona rejestracji nie pozwala przeglądarce przekazywać go innym stronom w nagłówku `Referer` i informuje wyszukiwarki, że nie należy jej indeksować. Token nie wygasa po określonym czasie, więc do zakończenia rejestracji link trzeba chronić tak jak hasło. Później nie pozwala on założyć kolejnego konta, nawet jeśli nie uda się usunąć pliku z tokenem, bo informacja o zakończeniu rejestracji jest zapisana w bazie danych.
