@@ -70,7 +70,7 @@ Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i w
     [Publikowanie bez konfiguracji technicznej], [Tak], [Tak], [Tak], [Nie],
   ),
   caption: [Porównanie opisanych rozwiązań według ustalonych kryteriów],
-) <comparison-platforms>
+) <tab-comparison-platforms>
 
 Rozwiązania różnią się przede wszystkim kosztami publikacji i utrzymania witryny.
 Canva udostępnia bezpłatne publikowanie gotowej witryny w subdomenie `my.canva.site`, ale wiąże publikację z własną infrastrukturą i nie pozwala wybrać hostingu.
