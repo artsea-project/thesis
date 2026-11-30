@@ -135,7 +135,7 @@ Pierwsze uruchomienie aplikacji jest zabezpieczone tokenem konfiguracji, bez kt�
 Panel jest chroniony na poziomie tras, więc żądania do jego adresów wymagają aktywnej sesji.
 
 === Wdrożenie
-
+// TODO: Update this once the setup script is done.
 Aplikację wdraża się jako obraz Dockera.
 Bazę danych uruchamia się jako drugi kontener lub korzysta z usługi bazy danych dostawcy.
 Konfigurację aplikacji stanowią zmienne środowiskowe.
