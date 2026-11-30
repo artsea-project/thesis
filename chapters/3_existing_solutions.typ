@@ -41,7 +41,7 @@ WordPress jest dystrybuowany na licencji GPL, która pozwala instalować, użytk
 
 == Porównanie rozwiązań
 
-Pojedyncze cechy nie przesądzają o przydatności rozwiązania, więc w tabeli @comparison-platforms porównano rozwiązania według kryteriów istotnych dla artysty, takich jak przeznaczenie dla artystów, łatwość zarządzania pracami i ich przeglądania, możliwość bezpłatnego wypróbowania oraz warunki publikowania i utrzymania witryny.
+Pojedyncze cechy nie przesądzają o przydatności rozwiązania, więc w tabeli @tab-comparison-platforms porównano rozwiązania według kryteriów istotnych dla artysty, takich jak przeznaczenie dla artystów, łatwość zarządzania pracami i ich przeglądania, możliwość bezpłatnego wypróbowania oraz warunki publikowania i utrzymania witryny.
 Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i wskazać, w jakich obszarach rozwiązania te różnią się między sobą.
 
 #figure(
@@ -70,7 +70,7 @@ Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i w
     [Publikowanie bez konfiguracji technicznej], [Tak], [Tak], [Tak], [Nie],
   ),
   caption: [Porównanie opisanych rozwiązań według ustalonych kryteriów],
-) <comparison-platforms>
+) <tab-comparison-platforms>
 
 Rozwiązania różnią się przede wszystkim kosztami publikacji i utrzymania witryny.
 Canva udostępnia bezpłatne publikowanie gotowej witryny w subdomenie `my.canva.site`, ale wiąże publikację z własną infrastrukturą i nie pozwala wybrać hostingu.
