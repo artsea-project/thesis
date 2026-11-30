@@ -358,7 +358,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     2. Artysta klika "Edytuj", zmienia dane i wybiera "Zapisz kategorię".  \
     3. System waliduje dane, aktualizuje kategorię i wraca do listy.],
     [*Wyjątki i scenariusze alternatywne*], [
-    *2a. Usuwanie kategorii:* Artysta klika „Usuń” i potwierdza decyzję. System usuwa kategorię z listy. \ *2b. Kategoria zawiera prace:* System wyświetla komunikat „Nie można usunąć kategorii, do której są przypisane prace.” i nie usuwa kategorii.\ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
+    *2a. Usuwanie kategorii:* Artysta klika "Usuń" i potwierdza decyzję. System usuwa kategorię z listy. \ *2b. Kategoria zawiera prace:* System wyświetla komunikat „Nie można usunąć kategorii, do której są przypisane prace.” i nie usuwa kategorii.\ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
     [*Warunki końcowe*], [Zmiany kategorii są zapisane, a prace mają zaktualizowane informacje.],
     [*Komentarze*], [Nie można usunąć kategorii zawierającej prace bez ich uprzedniego przeniesienia.],
   ),
@@ -394,7 +394,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     [*Podstawowy scenariusz interakcji*], [1. Artysta przechodzi do sekcji "Kategorie" i wybiera tag.  \
     2. Artysta klika "Edytuj", zmienia dane i wybiera "Zapisz Tag".  \
     3. System waliduje dane, aktualizuje tag i wraca do listy.],
-    [*Wyjątki i scenariusze alternatywne*], [*2a. Usunięcie tagu:* Artysta klika „Usuń” i potwierdza decyzję. System usuwa tag z listy oraz z prac, do których był przypisany. \ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
+    [*Wyjątki i scenariusze alternatywne*], [*2a. Usunięcie tagu:* Artysta klika "Usuń" i potwierdza decyzję. System usuwa tag z listy oraz z prac, do których był przypisany. \ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
     [*Warunki końcowe*], [Zmiany tagu są zapisane albo tag zostaje usunięty, a prace mają zaktualizowane informacje.],
     [*Komentarze*], [---],
   ),
