@@ -376,4 +376,74 @@ Baza danych nie usuwa kafelka razem z pracą, więc jego dane pozostają w ukła
 
 === Układ masonry w portfolio <sec-masonry>
 
+Wygląd kart na stronie portfolio opisano przy jej makiecie (@fig-portfolio). Okładki nie są przycinane, więc karty mają różną wysokość. Gdyby przydzielać je do kolumn po kolei, jedna z kolumn mogłaby być znacznie dłuższa od pozostałych. Dlatego przy wyborze kolumny aplikacja bierze pod uwagę wysokość kart, które już się w niej znajdują. Ponieważ karty rozkładane są na serwerze, zanim przeglądarka pobierze zdjęcia, aplikacja musi znać wcześniej proporcje okładek.
+
+Wymiary okładki odczytywane są z informacji zapisanych w jej pliku, bez dekodowania całego obrazu. Jeśli nie uda się ich odczytać, aplikacja traktuje okładkę jak kwadratową. Odczytane wymiary trafiają do pamięci podręcznej i są przypisane do identyfikatora pliku oraz skrótu jego zawartości, opisanego w podrozdziale @sec-pliki. Aby odczytać wymiary, trzeba pobrać z bazy danych cały plik, ale aplikacja robi to tylko wtedy, gdy nie ma ich jeszcze w pamięci podręcznej. Na podstawie wymiarów przeglądarka rezerwuje również miejsce na okładkę, więc karty nie przesuwają się podczas wczytywania zdjęć.
+
+Karty rozkładane są w tej samej kolejności, w jakiej uporządkowane są prace, czyli od najnowszych. Każda z nich trafia do kolumny, która jest w danym momencie najniższa. Fragment kodu odpowiedzialny za wybór kolumny przedstawiono poniżej (@lst-masonry).
+
+#block(breakable: false)[#figure(
+  ```ts
+  for (const item of items) {
+      const shortest = heights.indexOf(Math.min(...heights))
+      columns[shortest].push(item)
+      heights[shortest] +=
+          item.height / item.width + PORTFOLIO_CARD_TEXT_HEIGHT
+  }
+  ```,
+  caption: [Rozmieszczanie kart portfolio w kolumnach],
+) <lst-masonry>]
+
+W tablicy `heights` zapisane są oszacowane wysokości kolumn, które na początku wynoszą zero. Jeśli kilka kolumn ma taką samą wysokość, wybierana jest pierwsza od lewej. Wszystkie kolumny mają jednakową szerokość, więc do ich porównania nie są potrzebne wymiary w pikselach. Wystarczy podzielić wysokość okładki przez jej szerokość. Przykładowo dla okładki o wymiarach 1200 × 900 pikseli wynik to 0,75, co oznacza, że na stronie jej wysokość będzie równa 75% szerokości kolumny. Do wyniku dodawana jest stała `PORTFOLIO_CARD_TEXT_HEIGHT` o wartości 0,18, która w przybliżeniu odpowiada wysokości podpisu pod okładką. Obliczona wysokość jest szacunkowa, ponieważ podpisy mogą mieć różną długość, a odstępy między kartami nie są brane pod uwagę.
+
+Na rysunku poniżej pokazano rozmieszczenie sześciu kart w trzech kolumnach (@fig-masonry). Wysokość okładek na trzech pierwszych kartach wynosi odpowiednio 1,25; 0,75 i 1 szerokości kolumny. Każda z tych kart trafia do innej kolumny, a po dodaniu podpisów wysokości kolumn wynoszą 1,43; 0,93 i 1,18. Najniższa jest druga kolumna, dlatego karta 4 zostaje umieszczona pod kartą 2. W ten sam sposób wybierane są miejsca dla kart 5 i 6.
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false)
+    let szer = 1.5cm
+    let odstep = 0.25cm
+    let podpis = 0.18 * szer
+    let karta(nr, proporcja, nowa: false) = block(width: szer, above: 0pt, below: 0pt, {
+      rect(
+        width: 100%,
+        height: proporcja * szer,
+        radius: 2pt,
+        fill: if nowa { white } else { luma(225) },
+        stroke: if nowa { (thickness: 0.8pt, dash: "dashed") } else { 0.6pt },
+        align(center + horizon, str(nr)),
+      )
+      v(podpis, weak: false)
+    })
+    let uklad(..kolumny) = grid(
+      columns: (szer,) * 3,
+      column-gutter: odstep,
+      row-gutter: 0pt,
+      align: top,
+      ..kolumny.pos().map(karty => stack(dir: ttb, ..karty)),
+    )
+    grid(
+      columns: (auto, auto, auto),
+      column-gutter: 20pt,
+      row-gutter: 0pt,
+      align: (top, horizon, top),
+      uklad(
+        (karta(1, 1.25),),
+        (karta(2, 0.75), karta(4, 0.75, nowa: true)),
+        (karta(3, 1.0),),
+      ),
+      $arrow.r$,
+      uklad(
+        (karta(1, 1.25), karta(6, 0.75)),
+        (karta(2, 0.75), karta(4, 0.75)),
+        (karta(3, 1.0), karta(5, 1.0)),
+      ),
+    )
+  },
+  kind: image,
+  caption: [Wybór kolumny dla karty 4 (po lewej) i końcowe rozmieszczenie sześciu kart (po prawej)],
+) <fig-masonry>
+
+Liczba kolumn zależy od szerokości okna przeglądarki. Na ekranach węższych niż 768 pikseli karty ułożone są w jednej kolumnie, od 768 pikseli w dwóch, a od 1024 pikseli w trzech. Podczas rozkładania kart serwer nie zna szerokości okna, dlatego przygotowuje wszystkie trzy układy, a style CSS pokazują tylko ten, który do niej pasuje. Dzięki temu po wczytaniu strony lub zmianie szerokości okna przeglądarka nie musi ponownie przydzielać kart do kolumn za pomocą JavaScriptu. Każda karta występuje przez to w kodzie HTML trzy razy, ale na jednej stronie portfolio znajduje się najwyżej dwanaście prac, więc liczba dodatkowych elementów jest ograniczona.
+
 === Rejestracja za pomocą linku z tokenem <sec-rejestracja>
