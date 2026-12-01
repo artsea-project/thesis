@@ -265,3 +265,15 @@ Dodawanie i edycja pracy korzystają z tego samego formularza, ale mają osobne 
 Zdjęcia i filmy prac nie są przechowywane jako pliki na serwerze, tylko w bazie danych, dlatego aplikacja udostępnia je pod osobnymi adresami. Adres `/media/<id>` zwraca plik tylko wtedy, gdy należy on do pracy oznaczonej jako widoczna. Dzięki temu zdjęcia ukrytej pracy nie są dostępne nawet dla osoby, która zna ich bezpośredni adres. Panel korzysta z adresu `/admin/media/<id>`, który zwraca również pliki ukrytych prac, żeby artysta mógł je zobaczyć na liście prac i w formularzu edycji. Zdjęcie artysty dostępne jest pod adresem `/profile-image/<hash>`, który zawiera skrót zawartości zdjęcia, w związku z czym każda nowa wersja zdjęcia otrzymuje nowy adres. Ostatnim adresem technicznym jest `/api/health/db`, pozwalający sprawdzić, czy aplikacja ma połączenie z bazą danych.
 
 Jeśli odwiedzający wpisze adres, który nie istnieje, zobaczy stronę błędu w bieżącej wersji językowej z odnośnikiem do strony głównej. Taką samą stronę zobaczy po wejściu na adres ukrytej pracy, dzięki czemu nie dowie się, że praca o tym identyfikatorze w ogóle istnieje. Panel artysty ma własną stronę błędu, wyświetlaną w jego stałym wyglądzie i w języku polskim.
+
+== Wybrane rozwiązania projektowe <sec-rozwiazania>
+
+W tym podrozdziale opisane zostały rozwiązania, które wyróżniają się na tle pozostałych elementów aplikacji. Pierwsze z nich dotyczy plików prac, które przechowywane są bezpośrednio w bazie danych, a aplikacja sama zajmuje się przesyłaniem ich do przeglądarki (@sec-pliki). Kolejnym rozwiązaniem jest sposób, w jaki zapisywany jest układ Bento, oraz na jakiej zasadzie kafelki zamieniają się w nim miejscami (@sec-bento-zamiana). Następnie w podrozdziale @sec-masonry wyjaśniono, jak prace rozmieszczane są w widoku przeglądu portfolio, a na końcu opisano rejestrację artysty w systemie za pomocą linku zawierającego token (@sec-rejestracja). Dołączone fragmenty kodu zostały skrócone oraz sformatowane w celu zachowania czytelności pracy.
+
+=== Przechowywanie i udostępnianie plików <sec-pliki>
+
+=== Zapis i zamiana kafelków w układzie Bento <sec-bento-zamiana>
+
+=== Układ masonry w portfolio <sec-masonry>
+
+=== Rejestracja za pomocą linku z tokenem <sec-rejestracja>
