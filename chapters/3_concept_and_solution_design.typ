@@ -281,7 +281,7 @@ Do sprawdzenia aktualności wersji pliku przeglądarka wykorzystuje wspomniany w
 
 Wideo dodane do pracy można odtworzyć na jej stronie w pełnoekranowym podglądzie galerii. Przeglądarka może je pobierać w częściach, przekazując w nagłówku `Range` zakres bajtów, których potrzebuje. Aplikacja zwraca wtedy żądany fragment z kodem 206 oraz podaje jego lokalizację i rozmiar całego pliku w nagłówku `Content-Range`. Zapytanie pobierające taki fragment z bazy w przypadku adresu `/media/<id>` przedstawiono poniżej (@lst-fragment-pliku).
 
-#figure(
+#block(breakable: false)[#figure(
   ```ts
   const [slice] = await db
       .select({
@@ -295,7 +295,7 @@ Wideo dodane do pracy można odtworzyć na jej stronie w pełnoekranowym podglą
       .where(isVisibleMedia(mediaId))
   ```,
   caption: [Pobranie z bazy danych fragmentu pliku należącego do widocznej pracy],
-) <lst-fragment-pliku>
+) <lst-fragment-pliku>]
 
 Funkcja `substring` przyjmuje numer pierwszego bajtu oraz liczbę bajtów do pobrania. W nagłówku `Range` numerowanie bajtów zaczyna się od zera, a w funkcji `substring` od jedynki, dlatego do początku przedziału dodawane jest 1. Przedział obejmuje również ostatni podany bajt, w związku z czym 1 dodawane jest także przy obliczaniu długości fragmentu. Przykładowo dla przedziału `bytes=0-3` zapis będzie wyglądał następująco: `substring(content from 1 for 4)`. Funkcja `isVisibleMedia` zwraca warunek, który spełnia tylko plik o podanym identyfikatorze należący do widocznej pracy. Widoczność sprawdzana jest ponownie w tym samym zapytaniu, w którym pobierany jest fragment pliku. Jeżeli artysta ukryje pracę w momencie, w którym metadane zostały już sprawdzone, ale zapytanie o fragment nie zostało jeszcze wykonane, to plik nie zostanie wysłany.
 
@@ -309,7 +309,7 @@ Sposób działania edytora Bento oraz dane zapisywane dla każdego kafelka opisa
 
 Układ sprawdzany jest zarówno w przypadku odczytu, jak i jego zapisu. W obu sytuacjach używana jest funkcja `normalizeBentoLayout`, która oddzielnie sprawdza wersje na telefony i komputery. Jej kluczową część przedstawiono poniżej (@lst-normalizacja-ukladu).
 
-#figure(
+#block(breakable: false)[#figure(
   ```ts
   const kept: BentoLayoutItem[] = []
   for (const candidate of readItems(layout)) {
@@ -324,7 +324,7 @@ Układ sprawdzany jest zarówno w przypadku odczytu, jak i jego zapisu. W obu sy
   return kept
   ```,
   caption: [Pomijanie niepoprawnych kafelków w funkcji `normalizeBentoLayout`],
-) <lst-normalizacja-ukladu>
+) <lst-normalizacja-ukladu>]
 
 Funkcja `isLayoutItem` sprawdza format identyfikatorów oraz czy kafelek jest w dozwolonym rozmiarze i mieści się w siatce. Później porównywany jest z tymi już przyjętymi. Jeżeli ma taki sam identyfikator (`tileId`) jak inny kafelek albo na niego nachodzi, to jest pomijany. Funkcja `pickLayoutItem` kopiuje jedynie pola, które są używane przez aplikację, więc nadmiarowe dane nie trafiają do wyniku.
 
