@@ -305,6 +305,76 @@ Przechowywanie plików w bazie danych zwiększa jej rozmiar. Każdy plik lub jeg
 
 === Zapis i zamiana kafelków w układzie Bento <sec-bento-zamiana>
 
+Sposób działania edytora Bento oraz dane zapisywane dla każdego kafelka opisano w podrozdziale @sec-bento. W tym podrozdziale omówiono, jak aplikacja obsługuje zapis układu kafelków oraz zamianę ich miejscami. Układ zapisywany jest w tabeli ustawień strony, w kolumnie typu `jsonb`, który przeznaczony jest do przechowywania danych w formacie `JSON` @postgresql-docs. Kafelków nie trzeba było umieszczać w osobnej tabeli, ponieważ zarówno strona główna, jak i edytor zawsze odczytują układ w całości, a każdy zapis zastępuje go nową wersją. Baza danych nie sprawdza za to, czy identyfikatory zapisane w układzie wskazują na prace i zdjęcia, które istnieją, ponieważ niemożliwe jest ustawienie dla nich kluczy obcych. Po usunięciu pracy jej kafelek pozostaje w zapisanym układzie, dlatego poprawność danych sprawdzana jest na poziomie samej aplikacji.
+
+Układ sprawdzany jest zarówno w przypadku odczytu, jak i jego zapisu. W obu sytuacjach używana jest funkcja `normalizeBentoLayout`, która oddzielnie sprawdza wersje na telefony i komputery. Jej kluczową część przedstawiono poniżej (@lst-normalizacja-ukladu).
+
+#figure(
+  ```ts
+  const kept: BentoLayoutItem[] = []
+  for (const candidate of readItems(layout)) {
+      if (!isLayoutItem(candidate, grid)) continue
+      if (kept.some((item) =>
+          item.tileId === candidate.tileId || overlaps(item, candidate)
+      )) {
+          continue
+      }
+      kept.push(pickLayoutItem(candidate))
+  }
+  return kept
+  ```,
+  caption: [Pomijanie niepoprawnych kafelków w funkcji `normalizeBentoLayout`],
+) <lst-normalizacja-ukladu>
+
+Funkcja `isLayoutItem` sprawdza format identyfikatorów oraz czy kafelek jest w dozwolonym rozmiarze i mieści się w siatce. Później porównywany jest z tymi już przyjętymi. Jeżeli ma taki sam identyfikator (`tileId`) jak inny kafelek albo na niego nachodzi, to jest pomijany. Funkcja `pickLayoutItem` kopiuje jedynie pola, które są używane przez aplikację, więc nadmiarowe dane nie trafiają do wyniku.
+
+Przy odczycie niepoprawny kafelek jest pomijany, a pozostałe działają normalnie. Jeżeli dana praca została usunięta lub ukryta, to jej kafelki na stronie głównej również są pomijane. Edytor pokazuje kafelki prac, które zostały ukryte, ale pomija te, których zdjęcie lub cała praca już nie istnieją. Pominięte w edytorze kafelki znikają z bazy danych w momencie zapisania układu przez artystę. Zapis działa w odmienny sposób. Serwer porównuje liczbę kafelków przed sprawdzeniem i po nim i jeżeli chociaż jeden został pominięty, odrzuca układ w całości, dzięki czemu nie zapisze układu, z którego podczas sprawdzania usunięto jakikolwiek kafelek. Dopiero po tym serwer przechodzi do pozostałych sprawdzeń opisanych w podrozdziale @sec-bento.
+
+Osobnego rozwiązania wymagała zamiana kafelków różnych rozmiarów. Gdy artysta przesuwa jakiś kafelek w edytorze tak, że nachodzi on na inne, aplikacja odszukuje wszystkie kafelki, które zostałyby przez niego zasłonięte, i traktuje je jako jedną całość. Następnie wyznacza najmniejszy obszar, który obejmuje całą grupę, i porównuje jego położenie z miejscem, z którego przeciągnięto kafelek. Jeżeli kafelek oraz grupa stykają się bokami, mają taką samą wysokość i zaczynają się w tym samym wierszu, to zostają zamienione miejscami, nawet gdy mają różną szerokość. Na tej samej zasadzie działa to w pionie dla grupy i kafelka, które zaczynają się w tej samej kolumnie i mają taką samą szerokość. Przykłady przedstawione poniżej pokazują zamianę w poziomie (@fig-zamiana-kafelkow). W pierwszym przykładzie kafelek A zamienia się miejscami z grupą złożoną z kafelków B i C. W drugim przypadku kafelek A jest dwa razy szerszy od B, dlatego po zamianie przesuwa się tylko o jedno pole, a kafelek D nie zmienia pozycji.
+
+#figure(
+  {
+    set par(first-line-indent: 0pt, justify: false)
+    let pole = 1.15cm
+    let siatka(kolumny, wiersze, ..kafelki) = box(
+      width: kolumny * pole,
+      height: wiersze * pole,
+      for (x, y, w, h, nazwa, kolor) in kafelki.pos() {
+        place(top + left, dx: x * pole, dy: y * pole, box(
+          width: w * pole,
+          height: h * pole,
+          inset: 2pt,
+          rect(width: 100%, height: 100%, radius: 3pt, stroke: 0.6pt, fill: kolor,
+            align(center + horizon, nazwa)),
+        ))
+      },
+    )
+    let a = luma(185)
+    let b = luma(235)
+    grid(
+      columns: (auto, auto, auto, auto),
+      column-gutter: 14pt,
+      row-gutter: 14pt,
+      align: center + horizon,
+      [1.],
+      siatka(2, 2, (0, 0, 1, 2, [A], a), (1, 0, 1, 1, [B], b), (1, 1, 1, 1, [C], b)),
+      $arrow.r$,
+      siatka(2, 2, (1, 0, 1, 2, [A], a), (0, 0, 1, 1, [B], b), (0, 1, 1, 1, [C], b)),
+      [2.],
+      siatka(4, 1, (0, 0, 2, 1, [A], a), (2, 0, 1, 1, [B], b), (3, 0, 1, 1, [D], white)),
+      $arrow.r$,
+      siatka(4, 1, (1, 0, 2, 1, [A], a), (0, 0, 1, 1, [B], b), (3, 0, 1, 1, [D], white)),
+    )
+  },
+  kind: image,
+  caption: [Przykłady zamiany kafelków, po lewej układ przed przeciągnięciem kafelka A, a po prawej po jego upuszczeniu],
+) <fig-zamiana-kafelkow>
+
+
+W pozostałych przypadkach lewy górny róg kafelka trafia w miejsce lewego górnego rogu grupy, a lewy górny róg grupy w miejsce, z którego przeciągnięto kafelek. We wszystkich przypadkach kafelki należące do grupy przesuwane są o tę samą odległość, zatem ich położenie względem siebie nawzajem się nie zmienia. Na końcu sprawdzane jest, czy wszystkie kafelki mieszczą się w siatce i czy na siebie nie nachodzą. Jeżeli występuje jakaś nieprawidłowość, kafelek wraca na swoje pierwotne miejsce. Położenie i nakładanie się kafelków są sprawdzane przez te same funkcje zarówno w edytorze, jak i na serwerze, więc w obu tych miejscach obowiązują takie same zasady.
+
+Baza danych nie usuwa kafelków razem z pracą, w związku z czym dane pozostają w układzie do momentu, w którym artysta zapisze nową wersję w edytorze. Kafelek usuniętej pracy może trafić do bazy, jeżeli praca zostanie usunięta między weryfikacją układu a jego zapisem. W obu tych przypadkach aplikacja pomija go przy odczycie, więc pozostałe kafelki są nadal wyświetlane bez zmian, a w miejscu usuniętego kafelka może być widoczne puste pole. Innym rozwiązaniem mogłoby być przechowywanie kafelków w osobnej tabeli z kluczami obcymi i wtedy baza sama usuwałaby te, których praca lub zdjęcie już nie istnieją. Wiązałoby się to jednak ze zmianą sposobu odczytu i zapisu układu, a puste pole na stronie i tak by pozostawało.
+
 === Układ masonry w portfolio <sec-masonry>
 
 === Rejestracja za pomocą linku z tokenem <sec-rejestracja>
