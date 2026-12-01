@@ -352,14 +352,14 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
   kind: table,
   table(
     columns: (1fr, 3fr),
-    table.header([*Nazwa*], [Edytowanie kategorii prac]),
+    table.header([*Nazwa*], [Edytowanie i usuwanie kategorii prac]),
     [*Warunki wstępne*], [Artysta jest zalogowany i istnieje co najmniej jedna kategoria.],
     [*Podstawowy scenariusz interakcji*], [1. Artysta przechodzi do sekcji "Kategorie" i wybiera kategorię.  \
     2. Artysta klika "Edytuj", zmienia dane i wybiera "Zapisz kategorię".  \
     3. System waliduje dane, aktualizuje kategorię i wraca do listy.],
     [*Wyjątki i scenariusze alternatywne*], [
     *2a. Usuwanie kategorii:* Artysta klika "Usuń" i potwierdza decyzję. System usuwa kategorię z listy. \ *2b. Kategoria zawiera prace:* System wyświetla komunikat „Nie można usunąć kategorii, do której są przypisane prace.” i nie usuwa kategorii.\ *3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
-    [*Warunki końcowe*], [Zmiany kategorii są zapisane, a prace mają zaktualizowane informacje.],
+    [*Warunki końcowe*], [Zmiany kategorii są zapisane, a prace mają zaktualizowane informacje, albo kategoria zostaje usunięta.],
     [*Komentarze*], [Nie można usunąć kategorii zawierającej prace bez ich uprzedniego przeniesienia.],
   ),
 ) <tab:pu10>
@@ -414,7 +414,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     3. Artysta aktualizuje dane główne profilu i klika "Zapisz zmiany".  \
     4. System waliduje dane główne, aktualizuje profil i wyświetla komunikat potwierdzający.  \
     5. Artysta osobno dodaje link do mediów społecznościowych. \
-    6. System waliduje wprowadzone link, aktualizuje profil i wyświetla komunikat potwierdzający. ],
+    6. System waliduje wprowadzony link, aktualizuje profil i wyświetla komunikat potwierdzający. ],
     [*Wyjątki i scenariusze alternatywne*], [*3a. Cofnięcie zmian:* Artysta klika przycisk „Cofnij zmiany”, a system przywraca zapisany stan danych profilu. \ *3b. Opuszczenie strony:* Przed opuszczeniem strony z niezapisanymi zmianami system ostrzega o ich utracie. \ *4a. Błąd zdjęcia:* System informuje o zbyt dużym lub niedozwolonym pliku. \ *5a. Anulowanie:* Artysta klika „Anuluj”, a system zamyka formularz linku bez zapisywania zmian.
     ],
     [*Warunki końcowe*], [Informacje artysty są zaktualizowane i widoczne dla odbiorców.],
