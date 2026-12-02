@@ -40,3 +40,6 @@ dx
 pos
 rect
 ttb
+WebP
+hline
+rowspan
