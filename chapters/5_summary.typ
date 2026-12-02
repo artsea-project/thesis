@@ -1,4 +1,4 @@
-= Podsumowanie <chapter-summary>
+= Podsumowanie (Marta Kociszewska) <chapter-summary>
 
 W ramach pracy inżynierskiej zaprojektowano i zaimplementowano system zarządzania treścią, dedykowany do tworzenia cyfrowych portfolio. Główny cel pracy - likwidacja barier technologicznych i kosztowych przez dostępne i łatwe w użyciu narzędzie do tworzenia portfolio - został osiągnięty.
 
