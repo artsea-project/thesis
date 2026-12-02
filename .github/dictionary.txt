@@ -35,3 +35,8 @@ Zawrzykraj
 px
 js
 png
+dir
+dx
+pos
+rect
+ttb

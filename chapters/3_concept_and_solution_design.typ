@@ -159,7 +159,7 @@ Tagi przedstawione są jako etykiety zaczynające się od znaku `#`. Jeśli angi
 Ekran „Układ i personalizacja” zbiera w jednym miejscu wszystko, co zmienia wygląd strony publicznej. Składa się z dwóch części: edytora kafelków strony głównej oraz ustawień czcionek i kolorów (@fig-uklad-personalizacja). Każda z nich ma własne przyciski „Zapisz zmiany” i „Cofnij zmiany”, dzięki czemu artysta może np. zapisać nowe kolory, nie zapisując przy tym niedokończonego układu kafelków. Działanie edytora kafelków opisano osobno w podrozdziale @sec-bento, dlatego poniżej omówiono tylko ustawienia krojów pisma i kolorów.
 
 #figure(
-  image("../img/uklad_personalizacja.png", width: 100%),
+  image("../img/personalizacja.png", width: 100%),
   caption: [Makieta ekranu „Układ i personalizacja” w panelu artysty],
 ) <fig-uklad-personalizacja>
 
@@ -401,7 +401,7 @@ Na rysunku poniżej przedstawiono rozmieszczenie sześciu prac w trzech kolumnac
   {
     set par(first-line-indent: 0pt, justify: false)
     let szer = 1.5cm
-    let odstep = 0.25cm
+    let odstęp = 0.25cm
     let podpis = 0.18 * szer
     let karta(nr, proporcja, nowa: false) = block(width: szer, above: 0pt, below: 0pt, {
       rect(
@@ -414,9 +414,9 @@ Na rysunku poniżej przedstawiono rozmieszczenie sześciu prac w trzech kolumnac
       )
       v(podpis, weak: false)
     })
-    let uklad(..kolumny) = grid(
+    let układ(..kolumny) = grid(
       columns: (szer,) * 3,
-      column-gutter: odstep,
+      column-gutter: odstęp,
       row-gutter: 0pt,
       align: top,
       ..kolumny.pos().map(karty => stack(dir: ttb, ..karty)),
@@ -426,13 +426,13 @@ Na rysunku poniżej przedstawiono rozmieszczenie sześciu prac w trzech kolumnac
       column-gutter: 20pt,
       row-gutter: 0pt,
       align: (top, horizon, top),
-      uklad(
+      układ(
         (karta(1, 1.25),),
         (karta(2, 0.75), karta(4, 0.75, nowa: true)),
         (karta(3, 1.0),),
       ),
       $arrow.r$,
-      uklad(
+      układ(
         (karta(1, 1.25), karta(6, 0.75)),
         (karta(2, 0.75), karta(4, 0.75)),
         (karta(3, 1.0), karta(5, 1.0)),
@@ -454,8 +454,8 @@ Na rysunku poniżej przedstawiono działanie rejestracji od strony aplikacji (@f
   {
     set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     set text(size: 9pt)
-    let krok(tresc) = rect(width: 6.4cm, inset: 6pt, radius: 3pt, stroke: 0.6pt, fill: luma(235), align(center, tresc))
-    let wynik(tresc) = rect(width: 5cm, inset: 6pt, radius: 3pt, stroke: (thickness: 0.6pt, dash: "dashed"), align(center, tresc))
+    let krok(treść) = rect(width: 6.4cm, inset: 6pt, radius: 3pt, stroke: 0.6pt, fill: luma(235), align(center, treść))
+    let wynik(treść) = rect(width: 5cm, inset: 6pt, radius: 3pt, stroke: (thickness: 0.6pt, dash: "dashed"), align(center, treść))
     let dol = $arrow.b$
     let bok = $arrow.r$
     grid(
