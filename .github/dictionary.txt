@@ -27,6 +27,11 @@ CD
 UX
 MVP
 Scrum
+Obslugi
+PU
+MP
+fr
+pt
 UBS
 iteracyjno
 refaktoryzacja
@@ -35,6 +40,12 @@ Zawrzykraj
 px
 js
 png
+WebP
+hline
+rowspan
+aś
+calc
+pagebreak
 dir
 dx
 pos
