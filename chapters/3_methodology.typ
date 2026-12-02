@@ -218,7 +218,7 @@ Odbiorca reprezentuje użytkownika końcowego, który odwiedza stworzone portfol
 
 ==== Przypadki użycia z perspektywy artysty
 
-Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu na założenie, że docelowy twórca nie musi posiadać wiedzy technicznej, przypadki użycia w tej grupie zostały zaprojektowane tak, aby maksymalnie uprościć proces zarządzania treścią. Aktor ten posiada pełne uprawnienia do modyfikacji struktury swojej strony, w tym zarządzania pracami, kategoriami, informacjami biograficznymi oraz wizualną konfiguracją układu. Szczegółowe przypadki użycia obejmujące rejestrację konta, zarządzanie pracami, kategoriami i tagami, edycję profilu oraz personalizację wyglądu strony zestawiono w tabelach @tab:pu4 - @tab:pu14.
+Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu na założenie, że docelowy twórca nie musi posiadać wiedzy technicznej, przypadki użycia w tej grupie zostały zaprojektowane tak, aby maksymalnie uprościć proces zarządzania treścią. Aktor ten posiada pełne uprawnienia do modyfikacji struktury swojej strony, w tym zarządzania pracami, kategoriami, informacjami biograficznymi oraz wizualną konfiguracją układu. Szczegółowe przypadki użycia obejmujące rejestrację konta, zarządzanie pracami, kategoriami i tagami, edycję profilu oraz personalizację wyglądu strony zestawiono w poniższych tabelach.
 
 ==== PU4 - Rejestracja konta
 
