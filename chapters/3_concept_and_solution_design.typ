@@ -94,9 +94,27 @@ Podział panelu na sekcje odpowiada temu, co artysta robi najczęściej. W sekcj
 
 Panel utrzymano w bieli i odcieniach szarości. Jedynym wyrazistym kolorem jest niebieski, którym oznaczono aktywną pozycję menu oraz zaznaczone elementy, np. pole formularza, w którym artysta właśnie wpisuje tekst. Cały panel korzysta z jednego bezszeryfowego kroju pisma, a ikony pochodzą z tego samego zestawu, przez co wszystkie ekrany zachowują spójny wygląd. Przy tak oszczędnej kolorystyce najbardziej rzucają się w oczy zdjęcia prac, czyli to, czym artysta w panelu zarządza. Panel wygląda tak samo niezależnie od ustawień strony publicznej, więc nawet jeśli artysta wybierze dla niej ciemny motyw, panel pozostaje jasny i czytelny.
 
+==== Rejestracja i logowanie
+
+Zanim artysta dostanie dostęp do panelu, musi wykonać rejestrację konta. Rejestracja jest czynnością jednorazową, wykonywaną przy pierwszym uruchomieniu aplikacji. Strona rejestracji dostępna jest tylko do momentu utworzenia konta, a następnie wyświetlany jest w jej miejsce ekran logowania. Obie strony mają taki sam układ i różnią się wyłącznie wyświetlanymi polami formularza. Z tego powodu opisano je razem. W przeciwieństwie do reszty ekranów panelu nie zawierają one bocznego menu. Na górze ekranu znajduje się krótki komentarz objaśniający, pod nim formularz, a na samym dole przycisk zatwierdzający wprowadzone dane  (@fig-logowanie).
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 1em,
+    image("../img/rejestracja.png", width: 100%),
+    image("../img/logowanie.png", width: 100%),
+  ),
+  caption: [Makiety stron rejestracji (po lewej) i logowania (po prawej)],
+) <fig-logowanie>
+
+Strona rejestracji różni się od tej przeznaczonej do logowania głównie nazwą karty „Konfiguracja konta” nad nagłówkiem oraz liczbą pól w formularzu. W pierwszym polu artysta wprowadza nazwę, z którą chce być identyfikowany. Może to być imię i nazwisko albo pseudonim artystyczny. Nazwa ta wprowadzana jest do danych profilu i wyświetlana w panelu po zalogowaniu. Poniżej należy dwukrotnie wpisać hasło, co chroni przed przypadkowymi błędami. Jeżeli hasła okażą się niepoprawne, np. różnią się między sobą, to powyżej pojawia się komunikat informujący o błędzie. Na dole karty znajduje się link przeznaczony dla osoby, która założyła już konto i chce przejść na stronę logowania. Po udanej rejestracji artysta zostaje od razu zalogowany i przekierowany na ekran podsumowania w panelu artysty. Sposób zabezpieczenia rejestracji został opisany w podrozdziale //@sec-rejestracja.
+
+Ponieważ w systemie da się założyć tylko jedno konto, na stronie logowania nie ma pola do uzupełnienia nazwy użytkownika. W jego miejsce wyświetla się ramka z nazwą identyfikującą artystę. Artysta musi tylko wpisać ustalone wcześniej przez siebie hasło i kliknąć przycisk „Zaloguj się”. Podczas gdy hasło sprawdzane jest na serwerze, przycisk logowania jest zablokowany i wyświetla się na nim komunikat „Proszę czekać#sym.dots.h”. W wypadku wprowadzenia nieprawidłowego hasła nad formularzem wyświetla się informacja „Nieprawidłowe hasło. Spróbuj ponownie.” Jeżeli próba nie powiedzie się wiele razy z rzędu, to możliwość logowania zostanie zablokowana na kilka minut. Po pomyślnym zalogowaniu artysta zostaje przeniesiony na ekran „Przegląd”. Aby się wylogować, musi kliknąć przycisk „Wyloguj się” usytuowany na dole w menu bocznym, które jest dostępne na każdej podstronie panelu. Na samej stronie nie ma możliwości resetu hasła, ponieważ aplikacja nie wysyła wiadmości e-mail. Możliwość taka jednak istnieje poprzez uruchomienie polecenia bezpośrednio na serwerze.
+
 ==== Przegląd
 
-Przegląd jest pierwszym ekranem, który artysta widzi po wejściu do panelu. Nie służy do wprowadzania zmian, tylko pełni rolę podsumowania stanu strony. Pod tytułem „Przegląd zawartości” i krótkim objaśnieniem znajdują się trzy karty z wartościami liczników, a niżej dwie kolumny: podgląd prac wyróżnionych na stronie głównej oraz lista profili artysty w mediach społecznościowych (@fig-przeglad).
+Przegląd jest pierwszym ekranem, który artysta widzi po zalogowaniu się do panelu. Nie służy do wprowadzania zmian, tylko pełni rolę podsumowania stanu strony. Pod tytułem „Przegląd zawartości” i krótkim objaśnieniem znajdują się trzy karty z wartościami liczników, a niżej dwie kolumny: podgląd prac wyróżnionych na stronie głównej oraz lista profili artysty w mediach społecznościowych (@fig-przeglad).
 
 #figure(
   image("../img/przeglad.png", width: 100%),
@@ -178,7 +196,7 @@ Na ekranie „Profil” artysta uzupełnia informacje o sobie, które pojawiają
   caption: [Makieta ekranu „Profil” w panelu artysty],
 ) <fig-profil>
 
-Na górze ekranu znajduje się zdjęcie artysty z przyciskiem „Zmień zdjęcie”. Można dodać plik JPG lub PNG o rozmiarze do 2 MB, a nowe zdjęcie od razu widać w podglądzie, jeszcze przed zapisaniem. Jedynym wymaganym polem w formularzu profilu jest „Imię lub pseudonim artystyczny”, ponieważ na stronie publicznej pełni ono funkcję logo. Adres e-mail nie jest obowiązkowy. Jeśli artysta go poda, pojawi się na stronie „O mnie” jako link do kontaktu, a jeśli zostawi puste pole, adres nie będzie wyświetlany.
+Na górze karty znajduje się zdjęcie artysty z przyciskiem „Zmień zdjęcie”. Można dodać plik JPG lub PNG o rozmiarze do 2 MB, a nowe zdjęcie od razu widać w podglądzie, jeszcze przed zapisaniem. Jedynym wymaganym polem w formularzu profilu jest „Imię lub pseudonim artystyczny”, ponieważ na stronie publicznej pełni ono funkcję logo. Adres e-mail nie jest obowiązkowy. Jeśli artysta go poda, pojawi się na stronie „O mnie” jako link do kontaktu, a jeśli zostawi puste pole, adres nie będzie wyświetlany.
 
 Teksty strony „O mnie” podzielono na osobne pola: nagłówek, wprowadzenie, wyróżniony fragment i dalszą część opisu. Każde z nich odpowiada innemu miejscu na stronie, a pod każdym polem znajduje się krótka informacja, gdzie tekst się pojawi. Nagłówek można pominąć, wtedy strona wyświetli domyślny napis „O mnie”. W ten sam sposób artysta wpisuje tekst sekcji „Skontaktuj się ze mną.”, który pojawia się na końcu strony obok adresu e-mail i linków. Wersję polską i angielską wpisuje się w tym samym polu, przełączając się między zakładkami „Polski” i „English”, dzięki czemu formularz nie jest dwa razy dłuższy. Poza nagłówkiem każde pole trzeba wypełnić w obu językach albo zostawić puste.
 
