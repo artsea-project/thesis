@@ -7,7 +7,7 @@
   // Po pobraniu dokumentów z MojaPG skopiuj je do katalogu `pages/`
   // i odkomentuj poniższe wiersze.
   title-pages: (
-    // image("pages/1_title.pdf"),
+    image("pages/1_title.pdf"),
     // image("pages/2_statement.pdf"),
   ),
   front-matter: [
