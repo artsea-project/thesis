@@ -28,6 +28,8 @@ CD
 UX
 MVP
 Scrum
+ERD
+Lp
 Obslugi
 PU
 MP
@@ -52,6 +54,9 @@ dx
 pos
 rect
 ttb
+uklad
+tresc
+odstep
 WebP
 hline
 rowspan
