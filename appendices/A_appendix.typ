@@ -1,5 +1,60 @@
 = Materiały uzupełniające <appendix-materials>
 
+== Udział autorów <appendix-contributions>
+
+W poniższej tabeli przedstawiono zestawienie zadań zrealizowanych przez poszczególnych członków zespołu podczas tworzenia projektu ArtSea.
+
+#[
+  #show figure.where(kind: table): set block(breakable: true)
+  #figure(
+    caption: [Zestawienie wkładu autorów w realizację projektu ArtSea],
+    kind: table,
+    table(
+      columns: (auto, auto,auto),
+      align: (center + top, left + top, left + top),
+      table.header(repeat: true, [*Lp.*], [*Osoba odpowiedzialna*], [*Zadanie*]),
+
+      // Benjamin Jurewicz
+      [1], [Benjamin Jurewicz], [Dobór stosu technologicznego i architektura rozwiązania],
+      [2], [Benjamin Jurewicz], [Dokumentacja procedury pierwszego logowania],
+      [3], [Benjamin Jurewicz], [Sekcja bento na stronie głównej i serwowanie mediów],
+      [4], [Benjamin Jurewicz], [Dynamiczne fonty motywu z bazy danych],
+      [5], [Benjamin Jurewicz], [Dynamiczne kolory motywu z bazy danych],
+      [6], [Benjamin Jurewicz], [Uwierzytelnianie i tworzenie konta administratora],
+      [7], [Benjamin Jurewicz], [Konfiguracja potoków CI (formatowanie, linting, typy, konwencje i testy)],
+      [8], [Benjamin Jurewicz], [Skrypt wdrożeniowy],
+
+      // Lidia Zawrzykraj
+      [9], [Lidia Zawrzykraj], [Przypadki użycia dla części publicznej portfolio],
+      [10], [Lidia Zawrzykraj], [Kryteria akceptacyjne i zakres MVP],
+      [11], [Lidia Zawrzykraj], [Stworzenie całej makiety aplikacji w środowisku Figma],
+      [12], [Lidia Zawrzykraj], [Górne menu nawigacyjne],
+      [13], [Lidia Zawrzykraj], [Menu i układ panelu administratora],
+      [14], [Lidia Zawrzykraj], [Dokumentacja uruchomienia projektu],
+      [15], [Lidia Zawrzykraj], [Strona portfolio z filtrowaniem i siatką masonry],
+      [16], [Lidia Zawrzykraj], [Ekran edycji profilu w panelu administratora],
+      [17], [Lidia Zawrzykraj], [Dwujęzyczność serwisu publicznego (PL/EN)],
+      [18], [Lidia Zawrzykraj], [Ekran układu i personalizacji w panelu administratora],
+      [19], [Lidia Zawrzykraj], [Strona główna panelu administratora],
+      [20], [Lidia Zawrzykraj], [Ikona aplikacji (favicon)],
+
+      // Marta Kociszewska
+      [21], [Marta Kociszewska], [Specyfikacja wymagań funkcjonalnych i jakościowych],
+      [22], [Marta Kociszewska], [Przypadki użycia dla artysty],
+      [23], [Marta Kociszewska], [Wstępny projekt bazy danych oraz diagramy ERD],
+      [24], [Marta Kociszewska], [Instrukcja obsługi systemu oraz scenariusz testowy ewaluacji],
+      [25], [Marta Kociszewska], [Projekt i wdrożenie schematu bazy danych],
+      [26], [Marta Kociszewska], [Konfiguracja narzędzi jakości kodu],
+      [27], [Marta Kociszewska], [Skrypt dodający demonstracyjne dane do bazy danych],
+      [28], [Marta Kociszewska], [Stopka strony publicznej],
+      [29], [Marta Kociszewska], [Strona szczegółowego widoku dzieła],
+      [30], [Marta Kociszewska], [Podstrona „O mnie”],
+      [31], [Marta Kociszewska], [Karuzela zdjęć w galerii projektu],
+      [32], [Marta Kociszewska], [Zarządzanie kategoriami prac w panelu administratora],
+      [33], [Marta Kociszewska], [Zarządzanie pracami w panelu administratora],
+    ),
+  ) <tab:author-contributions>
+]
 == Scenariusz i instrukcja badania użyteczności systemu <appendix:a>
 
 
