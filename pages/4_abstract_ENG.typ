@@ -2,7 +2,7 @@
 
 #set text(lang: "en", region: "GB")
 
-Artists increasingly choose the internet to present their work, yet people with limited technical knowledge find it difficult to create their own website. Hiring a developer involves high costs, while the website builders available online are not designed specifically for creating portfolios and only partly meet an artist's needs. Using such a builder also ties the artist to the infrastructure of a given platform, and configuring a website with it can be very time-consuming.
+Artists increasingly choose the Internet to present their work, yet people with limited technical knowledge find it difficult to create their own website. Hiring a developer involves high costs, while the website builders available online are not designed specifically for creating portfolios and only partly meet an artist's needs. Using such a builder also ties the artist to the infrastructure of a given platform, and configuring a website with it can be very time-consuming.
 
 The aim of this thesis was to design and implement a content management system intended for a single artist. The scope covered requirements analysis, interface design, implementation of the application and its evaluation. The resulting application, ArtSea, consists of a public website available in two languages, Polish and English, and an artist panel. The panel is used to manage the content displayed in the public portfolio: adding works, assigning categories and tags to them, adding biographical information about the artist and changing the appearance of the website by choosing fonts and colours and arranging works on the home page in a Bento grid. The application can be run on a server chosen by the artist.
 
