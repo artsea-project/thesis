@@ -31,3 +31,7 @@ UBS
 iteracyjno
 refaktoryzacja
 samodokumentujący
+Zawrzykraj
+px
+js
+png
