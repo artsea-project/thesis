@@ -1,0 +1,24 @@
+%%{init: {"theme": "default", "themeVariables": {"fontSize": "20px"}, "themeCSS": ".small-text { font-size: 0.75em; } .big-text { font-size: 1.15em; font-weight: bold; }"}}%%
+
+flowchart TB
+
+subgraph uwierzytelnianie["Uwierzytelnianie"]
+    subgraph auth_tables["Tabele Better Auth"]
+        users ---|"posiada konto"| accounts
+        users ---|"posiada sesje"| sessions
+        verifications
+    end
+
+    authInstallation
+end
+
+
+
+
+style uwierzytelnianie fill:#ffffff,stroke:#C10A27,stroke-width:2px
+style auth_tables fill:#ffffff,stroke:#C10A27,stroke-width:2px,stroke-dasharray:8
+style users fill:#fff0f2,stroke:#C10A27,stroke-width:2px
+style accounts fill:#fff0f2,stroke:#C10A27,stroke-width:2px
+style sessions fill:#fff0f2,stroke:#C10A27,stroke-width:2px
+style verifications fill:#fff0f2,stroke:#C10A27,stroke-width:2px
+style authInstallation fill:#fff0f2,stroke:#C10A27,stroke-width:2px
