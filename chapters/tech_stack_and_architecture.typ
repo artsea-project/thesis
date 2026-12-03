@@ -132,18 +132,40 @@ Kontenery Caddy, aplikacji i bazy danych uruchamia Docker Compose na pojedynczym
 Wygląd strony publicznej i panelu artysty opisano w rozdziale @chapter-concept-and-solution-design, obejmującym warstwę stałą, warstwę zmienną oraz makiety.
 Niniejszy podrozdział omawia wyłącznie warstwę systemową.
 
-// === Struktura danych
-// TODO: This seems like a good spot for the whole DB schema
+=== Struktura danych
 
+Schemat bazy danych przedstawia rysunek @fig-schema.
+Tabele dzielą się na trzy grupy odpowiadające obszarom aplikacji.
+Tabele `users`, `accounts`, `sessions` i `verifications` pochodzą z biblioteki Better Auth i przechowują konto artysty oraz sesje logowania.
+Tabela `authInstallation` jest zdefiniowana w aplikacji i przechowuje sekret, którym biblioteka Better Auth zabezpiecza sesje logowania, oraz informację o ukończeniu pierwszej konfiguracji.
+Dane wyświetlane na stronie publicznej zapisują tabele `art_piece`, `category`, `tag`, `art_piece_tags`, `media`, `profile` i `links`.
+Ustawienia wyglądu strony zapisuje tabela `siteSettings`.
+Tabele `users`, `authInstallation`, `profile` i `siteSettings` zawierają dokładnie jeden wiersz, więc aplikacja przechowuje pojedynczy profil artysty i pojedynczy zestaw ustawień.
+
+// Szerokości dobrane tak, by rozmiar tekstu na rysunku odpowiadał rozmiarowi tekstu dokumentu.
+#figure(
+  grid(
+    align: center,
+    row-gutter: 4pt,
+    image("../img/schema-auth.png", width: 91.9%),
+    image("../img/schema-portfolio.png", width: 72.6%),
+    image("../img/schema-settings.png", width: 25.3%),
+  ),
+  caption: [Schemat bazy danych],
+) <fig-schema>
+
+#block(breakable: false)[
 === Wdrożenie
 
-Pierwsze wdrożenie automatyzuje skrypt instalacyjny, który pyta o publiczny adres aplikacji, generuje konfigurację Caddy, uruchamia kontenery i wypisuje prywatny link do pierwszego logowania.
-Aplikację wdraża się jako obraz Dockera.
-Bazę danych uruchamia się jako drugi kontener.
-Konfigurację aplikacji stanowią zmienne środowiskowe.
-Obejmują one między innymi parametry połączenia z bazą danych oraz publiczny adres aplikacji.
-Przed uruchomieniem serwera kontener aplikacji wykonuje migracje bazy danych.
-Trasa `/api/health/db` wykonuje proste zapytanie do bazy danych i służy skryptowi do potwierdzenia, że wdrożenie zakończyło się poprawnie.
-Domyślnie skrypt uruchamia Caddy jako jeden z kontenerów, a użytkownik posiadający własny serwer proxy może skonfigurować wdrożenie tak, by żądania do aplikacji przekazywał ten serwer.
-Wymagania wobec dostawcy ograniczają się do serwera z systemem Linux z dostępem administracyjnym, publicznym adresem IP oraz otwartych portów 80 i 443.
-W środowisku deweloperskim aplikacja działa poza kontenerem, a Docker Compose uruchamia wyłącznie bazę danych.
+  Pierwsze wdrożenie automatyzuje skrypt instalacyjny, który pyta o publiczny adres aplikacji, generuje konfigurację Caddy, uruchamia kontenery i wypisuje prywatny link do pierwszego logowania.
+  Aplikację wdraża się jako obraz Dockera.
+  Bazę danych uruchamia się jako drugi kontener.
+  Konfigurację aplikacji stanowią zmienne środowiskowe.
+  Obejmują one między innymi parametry połączenia z bazą danych oraz publiczny adres aplikacji.
+  Przed uruchomieniem serwera kontener aplikacji wykonuje migracje bazy danych.
+  Trasa `/api/health/db` wykonuje proste zapytanie do bazy danych i służy skryptowi do potwierdzenia, że wdrożenie zakończyło się poprawnie.
+  Domyślnie skrypt uruchamia Caddy jako jeden z kontenerów, a użytkownik posiadający własny serwer proxy może skonfigurować wdrożenie tak, by żądania do aplikacji przekazywał ten serwer.
+  Wymagania wobec dostawcy ograniczają się do serwera z systemem Linux z dostępem administracyjnym, publicznym adresem IP oraz otwartych portów 80 i 443.
+  W środowisku deweloperskim aplikacja działa poza kontenerem, a Docker Compose uruchamia wyłącznie bazę danych.
+
+]

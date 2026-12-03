@@ -1,0 +1,24 @@
+%%{init: {"theme": "default", "themeVariables": {"fontSize": "20px"}, "themeCSS": ".small-text { font-size: 0.75em; } .big-text { font-size: 1.15em; font-weight: bold; }"}}%%
+
+flowchart TB
+
+subgraph portfolio["Dane portfolio"]
+    category -->|"grupuje"| art_piece
+    art_piece -->|"zawiera pliki"| media
+    art_piece --- art_piece_tags
+    tag --- art_piece_tags
+    profile
+    links
+end
+
+
+
+
+style portfolio fill:#ffffff,stroke:#003865,stroke-width:2px
+style category fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style tag fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style art_piece fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style media fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style art_piece_tags fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style profile fill:#eaf1f7,stroke:#003865,stroke-width:2px
+style links fill:#eaf1f7,stroke:#003865,stroke-width:2px
