@@ -63,7 +63,7 @@ Drizzle ORM umożliwia ponadto łatwe wykonywanie migracji bazy danych @drizzle-
 
 Obecnie istnieje bardzo dużo platform programistycznych (ang. frameworks), których zadaniem jest ułatwienie tworzenia aplikacji internetowych @days-since-last-framework. Przeanalizowanie wszystkich dostępnych opcji odbiegało od celu tej pracy. Dlatego przy wyborze technologii interfejsu użytkownika rozważano głównie bibliotekę React oraz oparte na niej platformy programistyczne. React jest obecnie jedną z wiodących technologii tworzenia aplikacji internetowych @stackoverflow-web-2026.
 
-React to biblioteka języka JavaScript do budowy interfejsów użytkownika @react-quick-start. Aplikacje zbudowane z jej użyciem składają się z komponentów, czyli fragmentów interfejsu łączących jego strukturę z logiką i stanem @react-quick-start. Komponenty funkcyjne, czyli te wykorzystane w projekcie, są funkcjami, które zwracają opis interfejsu zwykle zapisanym za pomocą JSX. Komponenty można łączyć i zagnieżdżać, projektując w ten sposób całe strony @react-quick-start.
+React to biblioteka języka JavaScript do budowy interfejsów użytkownika @react-quick-start. Aplikacje zbudowane z jej użyciem składają się z komponentów, czyli fragmentów interfejsu łączących jego strukturę z logiką i stanem @react-quick-start. Komponenty funkcyjne, czyli te wykorzystane w projekcie, są funkcjami, które zwracają opis interfejsu zwykle zapisany za pomocą JSX. Komponenty można łączyć i zagnieżdżać, projektując w ten sposób całe strony @react-quick-start.
 
 Model ten pozwalał na intuicyjne rozumowanie o interfejsie użytkownika. Podział na komponenty umożliwił naturalne rozdzielenie pracy w zespole. W przypadku większych komponentów wydzielono określone komponenty podrzędne do zaimplementowania w późniejszym czasie, chwilowo korzystając z ich implementacji tymczasowej.
 
@@ -102,7 +102,7 @@ Wykorzystanie Playwright zredukowało liczbę technologii potrzebnych do testowa
 
 === Narzędzia dodatkowe - ESLint, Prettier, GitHub Actions
 
-Do utrzymania wysokiego standardu kodu zdecydowano się wykorzystać ESLint, narzędzie statycznej analizy kodu @eslint, oraz Prettier, narzędzie do ujednolicenia formatu kodu @prettier-docs.
+Do utrzymania wysokiego standardu kodu zdecydowano się wykorzystać ESLint, narzędzie statycznej analizy kodu @eslint-docs, oraz Prettier, narzędzie do ujednolicenia formatu kodu @prettier-docs.
 
 Za pomocą GitHub Actions zautomatyzowano uruchamianie testów oraz narzędzi ESLint i Prettier.
 Pomyślne zakończenie wszystkich kontroli było wymagane przed scaleniem proponowanych zmian z gałęzią główną.
@@ -116,7 +116,7 @@ Składa się z dwóch części.
 Pierwszą z nich jest część publiczna, widoczna dla odwiedzających bez logowania.
 Drugą jest panel artysty, dostępny wyłącznie po zalogowaniu.
 Obie części obsługuje jedna instancja aplikacji, serwer Next.js, współpracujący z bazą danych PostgreSQL.
-Ruch przychodzący do aplikacji pośredniczy serwer proxy Caddy.
+W ruchu przychodzącym do aplikacji pośredniczy serwer proxy Caddy.
 Elementy te uruchamia Docker (podrozdział @sec-docker).
 
 #figure(
@@ -134,13 +134,13 @@ Niniejszy podrozdział omawia wyłącznie warstwę systemową.
 
 === Struktura danych
 
-Schemat bazy danych przedstawia rysunek @fig-schema.
+@fig-schema przedstawia schemat bazy danych.
 Tabele dzielą się na trzy grupy odpowiadające obszarom aplikacji.
 Tabele `users`, `accounts`, `sessions` i `verifications` pochodzą z biblioteki Better Auth i przechowują konto artysty oraz sesje logowania.
-Tabela `authInstallation` jest zdefiniowana w aplikacji i przechowuje sekret, którym biblioteka Better Auth zabezpiecza sesje logowania, oraz informację o ukończeniu pierwszej konfiguracji.
+Tabela `auth_installation` jest zdefiniowana w aplikacji i przechowuje sekret, którym biblioteka Better Auth zabezpiecza sesje logowania, oraz informację o ukończeniu pierwszej konfiguracji.
 Dane wyświetlane na stronie publicznej zapisują tabele `art_piece`, `category`, `tag`, `art_piece_tags`, `media`, `profile` i `links`.
-Ustawienia wyglądu strony zapisuje tabela `siteSettings`.
-Tabele `users`, `authInstallation`, `profile` i `siteSettings` zawierają dokładnie jeden wiersz, więc aplikacja przechowuje pojedynczy profil artysty i pojedynczy zestaw ustawień.
+Ustawienia wyglądu strony zapisuje tabela `site_settings`.
+Tabele `users`, `auth_installation`, `profile` i `site_settings` zawierają co najwyżej jeden wiersz, więc aplikacja przechowuje pojedynczy profil artysty i pojedynczy zestaw ustawień.
 
 // Szerokości dobrane tak, by rozmiar tekstu na rysunku odpowiadał rozmiarowi tekstu dokumentu.
 #figure(
@@ -157,7 +157,7 @@ Tabele `users`, `authInstallation`, `profile` i `siteSettings` zawierają dokła
 #block(breakable: false)[
 === Wdrożenie
 
-  Pierwsze wdrożenie automatyzuje skrypt instalacyjny, który pyta o publiczny adres aplikacji, generuje konfigurację Caddy, uruchamia kontenery i wypisuje prywatny link do pierwszego logowania.
+  Pierwsze wdrożenie automatyzuje skrypt instalacyjny, który pyta o publiczny adres aplikacji, generuje konfigurację Caddy, uruchamia kontenery i wypisuje prywatny link do utworzenia konta.
   Aplikację wdraża się jako obraz Dockera.
   Bazę danych uruchamia się jako drugi kontener.
   Konfigurację aplikacji stanowią zmienne środowiskowe.
