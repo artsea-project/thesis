@@ -1,14 +1,15 @@
 flowchart LR
-    subgraph Faza1["Faza I: Inżynieria wymagań i UI/UX"]
+    subgraph Faza1["Faza I: Analiza wymagań i prototypowanie"]
         direction TB
-        A1["Analiza domeny i rynku"] --> A2["Specyfikacja wymagań i User Stories"]
-        A2 --> A3["Makieta Figma"]
+        A1["Analiza domeny i rynku"] --> A2["Specyfikacja wymagań i przypadki użycia"]
+        A2 --> A3["Wstępny model danych"]
+        A3 --> A4["Makieta Figma"]
     end
 
     subgraph Faza2["Faza II: Implementacja"]
         direction TB
-        B1["Architektura i model danych"] --> B2["Ciągły przepływ realizowanych zadań"]
-        B2 --> B3["Rygorystyczne CI/CD i Code Review"]
+        B1["Architektura i schemat bazy danych"] --> B2["Ciągły przepływ realizowanych zadań"]
+        B2 --> B3["Rygorystyczne CI i Code Review"]
     end
 
     subgraph Faza3["Faza III: Wdrożenie i ewaluacja"]

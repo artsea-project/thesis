@@ -19,7 +19,7 @@ Użytkownicy z sektora kreatywnego, korzystając z nowoczesnych kreatorów, mog�
 
 == Cel pracy
 
-Biorąc pod uwagę rosnącą potrzebę łatwych w obsłudze narzędzi do digitalizacji dorobku kulturowego, głównym celem niniejszej pracy jest zaprojektowanie i implementacja autorskiego, dedykowanego kreatora stron (systemu CMS) dla artystów. Rozwiązanie to ma na celu zlikwidowanie barier technologicznych i kosztowych dla twórców, umożliwiając im samodzielne, intuicyjne i szybkie budowanie własnego wizerunku w sieci.
+Biorąc pod uwagę rosnącą potrzebę łatwych w obsłudze narzędzi do digitalizacji dorobku kulturowego, głównym celem niniejszej pracy jest zaprojektowanie i implementacja autorskiego systemu zarządzania treścią (CMS), dedykowanego do tworzenia portfolio artystów. Rozwiązanie to ma na celu zlikwidowanie barier technologicznych i kosztowych dla twórców, umożliwiając im samodzielne, intuicyjne i szybkie budowanie własnego wizerunku w sieci.
 
 == Zakres pracy
 

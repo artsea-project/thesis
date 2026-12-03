@@ -205,12 +205,11 @@ Odbiorca reprezentuje użytkownika końcowego, który odwiedza stworzone portfol
   table(
     columns: (1fr, 3fr),
     table.header([*Nazwa*], [Wybór języka]),
-    [*Warunki wstępne*], [Odbiorca znajduje się w portfolio. Przy pierwszej wizycie na stronie głównej język zależy od ustawień przeglądarki, a domyślnym jest polski.],
-    [*Podstawowy scenariusz interakcji*], [1. Odbiorca lokalizuje i klika przycisk wyboru języka. \
-    2. System wyświetla listę dostępnych języków. \
-    3. Odbiorca wybiera język. \
-    4. System przeładowuje stronę w wybranym języku.],
-    [*Wyjątki i scenariusze alternatywne*], [*4a. Brak tłumaczenia treści autorskich:* Interfejs zmienia się na wybrany język, ale zamiast opisu pracy i biografii zostaje wyświetlony komunikat o braku tłumaczenia.],
+    [*Warunki wstępne*], [Odbiorca znajduje się w portfolio. Przy pierwszej wizycie język zależy od ustawień przeglądarki, a domyślnym jest polski.],
+    [*Podstawowy scenariusz interakcji*], [1. Odbiorca klika w nagłówku oznaczenie drugiego języka (PL lub EN). \
+    2. System wyświetla tę samą podstronę w wybranym języku. \
+    3. System zapamiętuje wybór, który przy kolejnych wizytach ma pierwszeństwo przed językiem przeglądarki.],
+    [*Wyjątki i scenariusze alternatywne*], [*2a. Brak tłumaczenia treści autorskich:* Interfejs zmienia się na wybrany język, ale zamiast opisu pracy i biografii zostaje wyświetlony komunikat o braku tłumaczenia.],
     [*Warunki końcowe*], [Interfejs prezentowany jest w wybranym języku.],
     [*Komentarze*], [---],
   ),
@@ -340,7 +339,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     2. Artysta wypełnia formularz "Dodaj nową kategorię", podając nazwy w obu językach.  \
     3. System waliduje unikalność nazwy, dodaje kategorię i wyświetla ją na liście.],
     [*Wyjątki i scenariusze alternatywne*], [*3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
-    [*Warunki końcowe*], [Nowa kategoria jest dostępna przy dodawaniu i edytowaniu prac oraz widoczna dla odbiorców.],
+    [*Warunki końcowe*], [Nowa kategoria jest dostępna przy dodawaniu i edytowaniu prac. W filtrach portfolio pojawia się, gdy zostanie przypisana do co najmniej jednej widocznej pracy ze zdjęciem.],
     [*Komentarze*], [Każda kategoria powinna mieć unikalną nazwę.],
   ),
 ) <tab:pu9>
@@ -377,7 +376,7 @@ Artysta pełni w systemie rolę administratora własnego portfolio. Ze względu 
     2. Artysta wypełnia formularz "Dodaj nowy tag", podając nazwy w obu językach.  \
     3. System waliduje unikalność nazwy, dodaje tag i wyświetla go na liście.],
     [*Wyjątki i scenariusze alternatywne*], [*3a. Duplikat:* System wyświetla błąd i umożliwia zmianę nazwy.],
-    [*Warunki końcowe*], [Nowy tag jest dostępny przy dodawaniu i edytowaniu prac oraz widoczny dla odbiorców.],
+    [*Warunki końcowe*], [Nowy tag jest dostępny przy dodawaniu i edytowaniu prac. W filtrach portfolio pojawia się, gdy zostanie przypisany do co najmniej jednej widocznej pracy ze zdjęciem.],
     [*Komentarze*], [Każdy tag powinien mieć unikalną nazwę.],
   ),
 ) <tab:pu11>

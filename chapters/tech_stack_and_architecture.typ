@@ -97,7 +97,7 @@ W widoku administracyjnym zdecydowano się na wykorzystanie bardziej podstawoweg
 
 === Testy - Playwright
 
-Do testowania aplikacji wybrano Playwright. Jest to biblioteka testów, której główną zaletą jest możliwość wykonywania testów kompleksowych (ang. end-to-end, e2e), czyli testów, które sprawdzają działanie aplikacji poprzez interakcje z nią z poziomu przeglądarki @playwright-docs. W projekcie wykorzystano Playwright również do wykonywania testów jednostkowych i integracyjnych. Testy operacji na bazie danych napisano z użyciem Playwright i Drizzle ORM.
+Do testowania aplikacji wybrano Playwright. Jest to biblioteka testów, której główną zaletą jest możliwość wykonywania testów kompleksowych (ang. _End-to-End_, E2E), czyli testów, które sprawdzają działanie aplikacji poprzez interakcje z nią z poziomu przeglądarki @playwright-docs. W projekcie wykorzystano Playwright również do wykonywania testów jednostkowych i integracyjnych. Testy operacji na bazie danych napisano z użyciem Playwright i Drizzle ORM.
 Wykorzystanie Playwright zredukowało liczbę technologii potrzebnych do testowania aplikacji w wymaganym zakresie.
 
 === Narzędzia dodatkowe - ESLint, Prettier, GitHub Actions

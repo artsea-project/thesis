@@ -22,7 +22,7 @@ Opisane zasady obejmują również powtarzalne elementy strony, takie jak kafelk
 
 Zakres zmian dostępnych dla artysty został celowo ograniczony do kilku parametrów, które w największym stopniu wpływają na charakter strony, ale nie naruszają jej układu. Obejmują one typografię, kolorystykę i gotowe motywy. Wszystkie te zmiany artysta wprowadza w jednym miejscu – na stronie "Układ i personalizacja" w panelu artysty, którego projekt przedstawiono w podrozdziale @sec-makiety-panelu. Zapisane ustawienia od razu pojawiają się na stronie publicznej, więc artysta może łatwo sprawdzić efekt wprowadzonych zmian. Na tym samym ekranie jest również układ kafelków strony głównej, jednak ze względu na jego złożoność został on omówiony osobno, w podrozdziale @sec-bento.
 
-Kroje pisma artysta wybiera z zamkniętej listy, a nie spośród wszystkich fontów dostępnych w internecie. Pozwala to wcześniej sprawdzić, czy każdy z nich poprawnie wyświetla polskie znaki diakrytyczne, a także przygotować pliki fontów po stronie serwera aplikacji. Pliki te ograniczone są do znaków alfabetu łacińskiego wraz z rozszerzeniem obejmującym polskie litery oraz do kilku wybranych grubości, dzięki czemu ich rozmiar pozostaje niewielki niezależnie od wyboru artysty. Wybór obejmuje trzy role: krój podstawowy, stosowany w nagłówkach i logo, krój pomocniczy, przeznaczony dla elementów nawigacji, tekstu pomocniczego i wyróżnień, oraz krój dodatkowy, używany w tekście głównym.
+Kroje pisma artysta wybiera z zamkniętej listy, a nie spośród wszystkich fontów dostępnych w internecie. Pozwala to wcześniej sprawdzić, czy każdy z nich poprawnie wyświetla polskie znaki diakrytyczne, a także przygotować pliki fontów po stronie serwera aplikacji. Pliki te ograniczone są do znaków alfabetu łacińskiego wraz z rozszerzeniem obejmującym polskie litery oraz do kilku wybranych grubości, dzięki czemu ich rozmiar pozostaje niewielki niezależnie od wyboru artysty. Wybór obejmuje trzy role: krój podstawowy, stosowany w nagłówkach i logo, krój pomocniczy, przeznaczony dla elementów nawigacji, tekstu pomocniczego i wyróżnień, oraz krój tekstu, stosowany w treści głównej.
 
 Artysta nie ustala koloru każdego elementu strony osobno - wybiera jedynie trzy kolory bazowe, z których pozostałe odcienie wyprowadzane są automatycznie. Kolor tekstu stosowany jest w treści głównej oraz w nagłówkach, kolor tła obowiązuje na wszystkich podstronach, a kolor akcentu używany jest do wyróżnienia drobnych elementów, takich jak krótkie podpisy nad tytułami prac czy odnośniki po najechaniu na nie kursorem. Pozostałe odcienie, m.in. kolor tekstu pomocniczego czy obramowań, powstają przez zmieszanie kolorów bazowych w ustalonych proporcjach, dzięki czemu zawsze pasują do wyborów artysty. Nagłówki nie mają osobnego koloru, ponieważ od tekstu głównego odróżnia je wielkość oraz krój pisma.
 
@@ -45,7 +45,7 @@ Prace ułożone są w siatce typu Bento, złożonej z kafelków o różnych rozm
 
 ==== Portfolio
 
-Strona portfolio zawiera pełną listę prac artysty. Nie pojawiają się na niej prace, które artysta oznaczył w panelu jako ukryte. Pod nagłówkiem „Moje prace." znajdują się filtry kategorii i tagów, a poniżej karty prac oraz numery stron (@fig-portfolio).
+Strona portfolio zawiera pełną listę prac artysty. Nie pojawiają się na niej prace, które artysta oznaczył w panelu jako ukryte, ani prace bez żadnego zdjęcia, ponieważ każda karta wymaga okładki. Pod nagłówkiem „Moje prace." znajdują się filtry kategorii i tagów, a poniżej karty prac oraz numery stron (@fig-portfolio).
 
 #figure(
   image("../img/portfolio.png", width: 100%),
@@ -129,7 +129,7 @@ Prawa kolumna, "Linki społecznościowe", pokazuje, ile linków artysta dodał w
 
 ==== Lista prac
 
-Ekran "Prace" zawiera wszystkie prace dodane przez artystę, również te, które ukrył przed odwiedzającymi. Na górze znajduje się tytuł "Zarządzaj pracami" z krótkim objaśnieniem oraz przycisk "Dodaj pracę", który prowadzi do formularza opisanego w kolejnej sekcji. Niżej umieszczono wyszukiwarkę, a pod nią karty prac ułożone w trzech kolumnach (@fig-lista-prac).
+Ekran "Prace" zawiera wszystkie prace dodane przez artystę, również te, które ukrył przed odwiedzającymi. Na górze znajduje się tytuł "Zarządzaj pracami" z krótkim objaśnieniem oraz przycisk "Dodaj pracę", który prowadzi do formularza opisanego w kolejnej sekcji. Niżej umieszczono wyszukiwarkę z przełącznikiem „Tylko ukryte", a pod nią karty prac ułożone w trzech kolumnach (@fig-lista-prac).
 
 #figure(
   image("../img/lista_prac.png", width: 100%),
@@ -140,7 +140,7 @@ Karta pracy w panelu różni się od karty w portfolio. Zawiera okładkę, czyli
 
 Przełącznik widoczności pozwala ukryć pracę bez jej usuwania, np. gdy artysta chce na jakiś czas zdjąć ją ze strony. Ukryta praca znika ze strony głównej i z portfolio, a jej podstrona przestaje być dostępna, ale w panelu nadal jest na liście i w każdej chwili można ją ponownie pokazać. Zmiana zapisuje się od razu po kliknięciu i nie trzeba jej dodatkowo zatwierdzać. Pod tytułem ekranu pojawia się wtedy krótki komunikat, np. "Praca została ukryta." Przełącznik ukrytej pracy jest szary, a napis "Ukryta" jaśniejszy, więc na liście od razu widać, których prac odwiedzający nie zobaczą.
 
-Wyszukiwanie obejmuje tytuły prac oraz nazwy kategorii w wersji polskiej i angielskiej. Jeśli żadna praca nie pasuje do wpisanej frazy, zamiast kart pojawia się komunikat „Nie znaleziono prac pasujących do wyszukiwanej frazy." Podobny komunikat wyświetlany jest wtedy, gdy artysta nie dodał jeszcze żadnej pracy. Prace ułożone są od ostatnio dodanej, więc nowa praca od razu trafia na początek listy. Na jednej stronie mieści się sześć kart, a pod nimi znajdują się numery stron i strzałki. Numery stron znajdują się również w portfolio, ale tam na jednej stronie mieści się dwanaście prac. Wpisana fraza i numer strony zapisywane są w adresie, więc po odświeżeniu wynik wyszukiwania nie znika.
+Wyszukiwanie obejmuje tytuły prac, nazwy kategorii i tagów w wersji polskiej i angielskiej oraz rok wykonania. Przełącznik „Tylko ukryte" zawęża listę do prac niewidocznych dla odwiedzających, np. gdy artysta chce sprawdzić, co zdjął ze strony. Jeśli żadna praca nie spełnia tych kryteriów, zamiast kart pojawia się komunikat „Nie znaleziono prac spełniających wybrane kryteria.", a gdy artysta nie dodał jeszcze żadnej pracy, komunikat „Nie dodano jeszcze żadnych prac." Prace ułożone są od ostatnio dodanej, więc nowa praca od razu trafia na początek listy. Na jednej stronie mieści się sześć kart, a pod nimi znajdują się numery stron i strzałki. Numery stron znajdują się również w portfolio, ale tam na jednej stronie mieści się dwanaście prac. Wpisana fraza, stan przełącznika i numer strony zapisywane są w adresie, więc po odświeżeniu wynik wyszukiwania nie znika.
 
 ==== Dodawanie i edycja pracy
 
@@ -234,11 +234,11 @@ Domyślnym językiem strony jest polski. Przy pierwszej wizycie strona sprawdza 
 
 Wersja językowa zapisana jest w adresie strony, a jego postać opisano w podrozdziale @sec-routing. Dzięki temu każda wersja ma własny adres, więc artysta może udostępnić link do konkretnej wersji językowej, a wyszukiwarki indeksują obie osobno. Każda strona wskazuje też wyszukiwarkom swój odpowiednik w drugim języku.
 
-Nie wszystkie treści muszą być przetłumaczone. Jeśli tekst jest wpisany tylko w drugim języku, w jego miejscu wyświetlany jest komunikat „Ta treść nie jest dostępna w języku polskim." (w wersji angielskiej po angielsku). Jeśli brakuje go w obu językach, odpowiadająca mu część strony nie jest pokazywana. Dotyczy to np. techniki i opisu "O projekcie" na stronie pracy. Celem jest utrzymanie spójności językowej strony. Praca bez tytułu wyświetlana jest jako "Bez tytułu" lub "Untitled", na swojej stronie, na kafelku w siatce Bento i na karcie w portfolio. Gdy artysta nie poda nagłówka strony "O mnie", pojawia się domyślny napis "O mnie" lub "About me". Nazwy kategorii i tagów zawsze są dostępne w obu językach, ponieważ formularz wymaga podania obu, a pozostałe teksty profilu, poza nagłówkiem, artysta musi wpisać w obu językach albo zostawić puste.
+Nie wszystkie treści muszą być przetłumaczone. Jeśli tekst jest wpisany tylko w drugim języku, w jego miejscu wyświetlany jest komunikat „Ta treść nie jest dostępna w języku polskim." (w wersji angielskiej po angielsku). Jeśli brakuje go w obu językach, odpowiadająca mu część strony nie jest pokazywana. Dotyczy to np. techniki i opisu "O projekcie" na stronie pracy. Celem jest utrzymanie spójności językowej strony. Wyjątkiem jest tytuł pracy. Jeśli nie wpisano go w bieżącym języku, zamiast komunikatu wyświetlany jest napis "Bez tytułu" lub "Untitled", na stronie pracy, na kafelku w siatce Bento i na karcie w portfolio. Gdy artysta nie poda nagłówka strony "O mnie", pojawia się domyślny napis "O mnie" lub "About me". Nazwy kategorii i tagów zawsze są dostępne w obu językach, ponieważ formularz wymaga podania obu, a pozostałe teksty profilu, poza nagłówkiem, artysta musi wpisać w obu językach albo zostawić puste.
 
 == Specyfikacja routingu <sec-routing>
 
-Sposób, w jaki Next.js tworzy adresy stron na podstawie struktury katalogów, opisano w rozdziale poświęconym stosowi technologicznemu. // TODO: po scaleniu gałęzi tech-stack zamienić na @chapter-tech-stack
+Sposób, w jaki Next.js tworzy adresy stron na podstawie struktury katalogów, opisano w rozdziale @chapter-tech-stack.
 W tym podrozdziale przedstawiono poszczególne adresy, pod którymi dostępne są konkretne części aplikacji, oraz decyzje, które wpłynęły na to, jak je zbudowano. Adresy podzielono na trzy grupy: adresy strony publicznej, adresy panelu artysty oraz adresy techniczne, z których korzysta aplikacja, np. do wyświetlania zdjęć. Adresy strony publicznej zestawiono w tabeli @tab-adresy-publiczne.
 
 #figure(
@@ -247,14 +247,14 @@ W tym podrozdziale przedstawiono poszczególne adresy, pod którymi dostępne s�
     align: left,
     table.header[*Adres*][*Podstrona*],
     [`/`], [Strona główna z siatką Bento (@fig-home)],
-    [`/portfolio`], [Lista wszystkich widocznych prac z filtrami (@fig-portfolio)],
+    [`/portfolio`], [Lista widocznych prac ze zdjęciami, z filtrami (@fig-portfolio)],
     [`/work/<id>`], [Strona pojedynczej pracy (@fig-praca)],
     [`/about`], [Strona "O mnie" (@fig-o-mnie)],
   ),
   caption: [Adresy strony publicznej],
 ) <tab-adresy-publiczne>
 
-Pozycja "Kontakt" w menu nie ma własnej podstrony. Prowadzi do adresu `/about#contact`, czyli do sekcji "Skontaktuj się ze mną." na stronie "O mnie", a przeglądarka od razu przewija stronę do tej sekcji. Strona pracy wskazywana jest w adresie nie przez tytuł pracy, a przez jej identyfikator. Tytuł może być pusty, ma dwie wersje językowe i artysta może go w każdej chwili zmienić, natomiast identyfikator jest stały i taki sam w obu wersjach językowych. Dzięki temu link do pracy działa również po edycji jej opisu.
+Pozycja "Kontakt" w menu nie ma własnej podstrony. Prowadzi do adresu `/about#contact`, czyli do sekcji "Skontaktuj się ze mną." na stronie "O mnie", a przeglądarka od razu przewija stronę do tej sekcji. Strona pracy wskazywana jest w adresie nie przez tytuł pracy, a przez jej identyfikator. Tytuł może być wpisany tylko w jednym języku, ma dwie wersje językowe i artysta może go w każdej chwili zmienić, natomiast identyfikator jest stały i taki sam w obu wersjach językowych. Dzięki temu link do pracy działa również po edycji jej opisu.
 
 Część ustawień widoku zapisywana jest w parametrach adresu. Na stronie portfolio są to wybrana kategoria (`category`), wybrane tagi (`tag`, powtarzany dla każdego tagu) oraz numer strony (`page`). Na jednej stronie wyświetlanych jest najwyżej dwanaście prac, a po zmianie filtrów odwiedzający wraca na pierwszą stronę. Przykładowo adres `/portfolio?category=…&tag=…&tag=…&page=2` pokazuje drugą stronę prac z wybranej kategorii, oznaczonych obydwoma tagami, czyli prace od trzynastej do dwudziestej czwartej. Ponieważ cały stan listy znajduje się w adresie, odwiedzający może przesłać komuś link do przefiltrowanej listy, a odświeżenie strony nie usuwa wybranych filtrów. W ten sam sposób na liście prac w panelu artysty zapisywane są wpisana fraza (`q`), filtr ukrytych prac (`hidden`) i numer strony (`page`). Nieprawidłowy numer strony, np. litera zamiast liczby, nie powoduje błędu, tylko wyświetlenie pierwszej strony.
 
@@ -292,7 +292,7 @@ W tym podrozdziale opisane zostały rozwiązania, które wyróżniają się na t
 
 === Przechowywanie i udostępnianie plików <sec-pliki>
 
-Zdjęcia i filmy przedstawiające prace przechowywane są w bazie danych. Powody, dla których podjęto taką decyzję, opisane są w rozdziale poświęconym stosowi technologicznemu. //TODO: po zmergowaniu tech-stack dodać odnośnik do rozdziału
+Zdjęcia i filmy przedstawiające prace przechowywane są w bazie danych. Powody, dla których podjęto taką decyzję, opisane są w rozdziale @chapter-tech-stack.
 Każdy plik zapisywany jest w oddzielnym wierszu tabeli `media`. Zawartość pliku trzymana jest w kolumnie typu `bytea`, który przeznaczony jest na dane w formacie binarnym. Ten sam wiersz zawiera również identyfikator danej pracy, format zapisu pliku, jego kolejność oraz skrót SHA-256. Zmiany w pracy i jej plikach wprowadza jedna transakcja, więc jeśli zapis któregokolwiek elementu się nie uda, pozostałe zmiany również nie zostaną wprowadzone.
 
 Serwery, które udostępniają pliki z dysku, zazwyczaj same obsługują pobieranie plików we fragmentach oraz pozwalają przeglądarce sprawdzić, czy plik w jej pamięci podręcznej jest aktualny. Ponieważ pliki zapisane w bazie wysyła aplikacja, oba te mechanizmy należało zaimplementować samodzielnie. Pierwszy z nich używany jest przede wszystkim przy filmach, ponieważ po przewinięciu wideo przeglądarka może pobrać plik od danego miejsca, zamiast pobierać go od początku. Drugi zapobiega ponownemu przesyłaniu plików, które przeglądarka już ma i które się nie zmieniły od ostatniego pobrania.
@@ -327,7 +327,7 @@ Przechowywanie plików w bazie danych zwiększa jej rozmiar. Każdy plik lub jeg
 
 Sposób działania edytora Bento oraz dane zapisywane dla każdego kafelka opisano w podrozdziale @sec-bento. W tym podrozdziale omówiono, jak aplikacja obsługuje zapis układu kafelków oraz zamianę ich miejscami. Układ zapisywany jest w tabeli ustawień strony, w kolumnie typu `jsonb` @postgresql-docs, który przeznaczony jest do przechowywania danych w formacie `JSON`. Kafelków nie trzeba było umieszczać w osobnej tabeli, ponieważ zarówno strona główna, jak i edytor zawsze odczytują układ w całości, a każdy zapis zastępuje go nową wersją. Baza danych nie sprawdza za to, czy identyfikatory zapisane w układzie wskazują na prace i zdjęcia, które istnieją, ponieważ niemożliwe jest ustawienie dla nich kluczy obcych. Po usunięciu pracy jej kafelek pozostaje w zapisanym układzie, dlatego poprawność danych sprawdzana jest na poziomie samej aplikacji.
 
-Układ sprawdzany jest zarówno w przypadku odczytu, jak i jego zapisu. W obu sytuacjach używana jest funkcja `normalizeBentoLayout`, która oddzielnie sprawdza wersje na telefony i komputery. Jej kluczową część przedstawiono poniżej (@lst-normalizacja-ukladu).
+Układ sprawdzany jest zarówno w przypadku odczytu, jak i jego zapisu. W obu sytuacjach używana jest funkcja `normalizeBentoLayout`, wywoływana osobno dla wersji na komputery i na telefony, z odpowiadającą każdej z nich siatką. Jej kluczową część przedstawiono poniżej (@lst-normalizacja-ukladu).
 
 #block(breakable: false)[#figure(
   ```ts
@@ -467,7 +467,7 @@ Ponieważ trzy kolumny stają się nieczytelne na mniejszych ekranach, liczba ko
 
 === Rejestracja za pomocą linku z tokenem <sec-rejestracja>
 
-W aplikacji jest tylko jedno konto, dlatego do zalogowania artysta używa samego hasła. Dużą wagę przywiązano do bezpiecznego utworzenia tego konta. Istnieje moment podczas zakładania konta, w którym strona jest publicznie dostępna, ale artysta jeszcze się nie zarejestrował. Z tego powodu bez dodatkowego zabezpieczenia konto mógłby założyć ktoś obcy. Aplikacja nie wysyła wiadomości e-mail, dlatego link do rejestracji tworzony jest za pomocą polecenia uruchamianego na serwerze. Kroki, które wykonuje artysta przy zakładaniu konta, zostały opisane w przypadku użycia PU4. // TODO: po zmergowaniu gałęzi methodology dodać odwołanie do @tab:pu4
+W aplikacji jest tylko jedno konto, dlatego do zalogowania artysta używa samego hasła. Dużą wagę przywiązano do bezpiecznego utworzenia tego konta. Istnieje moment podczas zakładania konta, w którym strona jest publicznie dostępna, ale artysta jeszcze się nie zarejestrował. Z tego powodu bez dodatkowego zabezpieczenia konto mógłby założyć ktoś obcy. Aplikacja nie wysyła wiadomości e-mail, dlatego link do rejestracji tworzony jest za pomocą polecenia uruchamianego na serwerze. Kroki, które wykonuje artysta przy zakładaniu konta, zostały opisane w przypadku użycia PU4 (@tab:pu4).
 Na rysunku poniżej przedstawiono działanie rejestracji od strony aplikacji (@fig-rejestracja).
 
 #figure(

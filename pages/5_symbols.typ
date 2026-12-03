@@ -6,7 +6,7 @@
   [Agile], [–], [zwinne metodyki wytwarzania oprogramowania],
   [Bento Box], [#sym.dash.en], [układ strony internetowej w postaci siatki prostokątnych modułów o różnych rozmiarach, tworzących wspólną kompozycję na wzór japońskiego pudełka śniadaniowego bento],
   [CD], [–], [(ang. _Continuous Delivery_) ciągłe dostarczanie; praktyka wytwarzania oprogramowania w krótkich cyklach, zapewniająca gotowość systemu do wdrożenia w dowolnym momencie],
-  [CI], [–], [(ang. _Continuous Integration_) ciągła integracja; praktyka automatyzacji procesu budowania, testowania i wdrażania oprogramowania],
+  [CI], [–], [(ang. _Continuous Integration_) ciągła integracja; praktyka częstego scalania zmian z główną gałęzią repozytorium, połączona z automatycznym budowaniem i testowaniem kodu przy każdej zmianie],
   [CMS], [#sym.dash.en], [(ang. _Content Management System_) system zarządzania treścią, aplikacja pozwalająca tworzyć i edytować treści strony internetowej bez pisania kodu],
   [DNS], [#sym.dash.en], [(ang. _Domain Name System_) system nazw domenowych, tłumaczący nazwy domen na adresy IP serwerów],
   [Docker], [#sym.dash.en], [narzędzie do konteneryzacji, umożliwiające zdefiniowanie i zautomatyzowanie procesu uruchamiania aplikacji w izolowanych kontenerach],
