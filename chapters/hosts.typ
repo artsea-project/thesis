@@ -2,17 +2,23 @@
 
 Rozdział opisuje wdrożenie aplikacji ArtSea, czyli uruchomienie jej kontenerów na wybranej infrastrukturze i udostępnienie portfolio pod domeną artysty. Wdrożenie składa się z kontenerów Dockera uruchamianych przez Docker Compose, a cały stan portfolio przechowuje kontener bazy danych PostgreSQL z dołączonym wolumenem, zgodnie z architekturą opisaną w rozdziale @chapter-tech-stack.
 
-Rozdział najpierw opisuje przebieg wdrożenia, który automatyzuje dołączony do aplikacji skrypt instalacyjny. Następnie przedstawia kryteria wyboru miejsca wdrożenia i porównuje według nich pięć wariantów. Są to hosting współdzielony, budżetowy serwer VPS (ang. virtual private server), standardowy serwer VPS, platforma PaaS (ang. platform as a service) oraz komputer lokalny. Rozdział kończy zestawienie kosztów, łącznie z zakupem domeny.
+Rozdział najpierw opisuje przebieg wdrożenia, który automatyzuje dołączony do aplikacji skrypt instalacyjny. Następnie przedstawia kryteria wyboru miejsca wdrożenia i porównuje według nich pięć wariantów. Są to hosting współdzielony, budżetowy serwer VPS (ang. virtual private server), standardowy serwer VPS, platforma PaaS (ang. platform as a service) oraz komputer lokalny. Na końcu rozdział przedstawia zestawienie kosztów, łącznie z zakupem domeny.
 
 == Wdrożenie aplikacji <sec-hosting-deployment>
 
 W trybie domyślnym wdrożenie obejmuje trzy kontenery uruchamiane przez Docker Compose z plików dołączonych do repozytorium aplikacji. Kontener aplikacji jest bezstanowy i nie ma dołączonego wolumenu. Nasłuchuje wyłącznie na lokalnym interfejsie serwera, więc nie jest bezpośrednio dostępny z internetu. Kontener PostgreSQL przechowuje w dołączonym wolumenie cały stan portfolio, łącznie ze zdjęciami prac. Trzeci kontener zawiera serwer Caddy, który pełni rolę odwrotnego proxy opisaną w @sec-caddy. Nasłuchuje on na portach 80 i 443, a jego wolumeny przechowują certyfikaty i konfigurację. Schemat uruchomionej aplikacji przedstawia rysunek @fig-architektura.
 
-Tryb zewnętrznego proxy jest przeznaczony dla osób utrzymujących już własne odwrotne proxy. W tym trybie wdrożenie składa się z dwóch kontenerów, aplikacji i bazy danych, a obsługę HTTPS pozostawia istniejąca instalacja.
+Tryb zewnętrznego proxy jest przeznaczony dla osób utrzymujących już własne odwrotne proxy. W tym trybie skrypt uruchamia tylko kontenery aplikacji i bazy danych. HTTPS jest obsługiwane przez istniejące odwrotne proxy zamiast przez Caddy.
 
-Cały przebieg wdrożenia automatyzuje skrypt instalacyjny dołączony do aplikacji. Po zalogowaniu na serwer wdrożenie uruchamia jedno polecenie. Skrypt pobiera aplikację bezpośrednio z repozytorium GitHub, a jeśli Dockera nie ma, instaluje go za pomocą oficjalnego instalatora. Następnie generuje silne hasło bazy danych i zapisuje je razem z publicznym adresem witryny, nazwą projektu Compose oraz trybem proxy w prywatnym pliku konfiguracyjnym `.env.deploy`. Skrypt uruchamia kontenery i czeka, aż ich kontrole zdrowia zgłoszą sprawność. W trybie domyślnym zapisuje także konfigurację Caddy dla podanej domeny i sprawdza, czy zaufane HTTPS rzeczywiście działa.
+Cały przebieg wdrożenia automatyzuje skrypt instalacyjny dołączony do aplikacji. Po zalogowaniu na serwer wdrożenie uruchamia się jednym poleceniem:
 
-Skrypt zakłada kilka warunków wypełnionych przed jego uruchomieniem. Serwer musi działać pod kontrolą systemu Linux. Zapora serwera musi przepuszczać ruch na portach 80 i 443. Rekord DNS domeny musi wskazywać adres IP serwera.
+```sh
+curl -fsSL https://raw.githubusercontent.com/artsea-project/artsea-webapp/main/scripts/install.sh | sh
+```
+
+Skrypt pobiera aplikację bezpośrednio z repozytorium GitHub, a jeśli Dockera nie ma, instaluje go za pomocą oficjalnego instalatora. Następnie generuje silne hasło bazy danych i zapisuje je razem z publicznym adresem witryny, nazwą projektu Compose oraz trybem proxy w prywatnym pliku konfiguracyjnym `.env.deploy`. Skrypt uruchamia kontenery i czeka, aż kontrole stanu (ang. health checks) potwierdzą ich poprawne działanie. W trybie domyślnym zapisuje także konfigurację Caddy dla podanej domeny i sprawdza, czy witryna jest dostępna przez HTTPS z zaufanym certyfikatem.
+
+Przed uruchomieniem skryptu muszą być spełnione następujące warunki. Serwer musi działać pod kontrolą systemu Linux. Zapora serwera musi przepuszczać ruch na portach 80 i 443. Rekord DNS domeny musi wskazywać adres IP serwera.
 
 Po uruchomieniu skrypt wyświetla prywatny link z tokenem, który pozwala utworzyć konto artysty. Konto zakłada się jednorazowo. Od tego momentu cała obsługa portfolio przebiega w panelu artysty i nie wymaga korzystania z terminala.
 
@@ -24,19 +30,19 @@ Wdrożenie wymaga niewielkich zasobów. Kontenery mieszczą się w około dwóch
 
 == Kryteria wyboru miejsca wdrożenia <sec-hosting-criteria>
 
-Kryteria wynikają z architektury wdrożenia opisanej w poprzedniej sekcji oraz z profilu odbiorcy ustalonego w rozdziale @chapter-existing-solutions, czyli artysty bez doświadczenia w programowaniu, który chce ograniczać koszty w długim okresie.
+Kryteria wynikają z architektury wdrożenia opisanej w poprzednim podrozdziale oraz z profilu odbiorcy ustalonego w rozdziale @chapter-existing-solutions, czyli artysty bez doświadczenia w programowaniu, który chce ograniczać koszty w długim okresie.
 
 Do wdrożenia aplikacji potrzebne jest środowisko, które pozwala uruchomić kontenery Dockera i Docker Compose na serwerze z systemem Linux, dysponuje wystarczającą pamięcią RAM i dyskiem, przechowuje dane trwale między restartami oraz udostępnia porty 80 i 443. Witryna portfolio ma działać bez przerw, więc dostępność miejsca wdrożenia nie może zależeć od usypiania usługi ani od włączenia komputera przez artystę. Portfolio ma działać pod własną domeną artysty, a limit kosztów ma być znany z góry, bez rozliczeń zależnych od ruchu. Artysta potrzebuje przy tym wdrożenia o możliwie małym nakładzie pracy oraz łatwego przeniesienia portfolio do innego dostawcy.
 
-Kolejne sekcje opisują wybrane warianty według tego zestawu kryteriów.
+W następnym podrozdziale porównano wybrane warianty według tych kryteriów.
 
 == Porównanie dostawców <sec-hosting-providers>
 
-Wybrane warianty reprezentują różne modele udostępniania infrastruktury. Hosting współdzielony nie daje żadnej kontroli nad środowiskiem. Mikrus jest przykładem budżetowego serwera VPS rozliczanego rocznie, Hetzner standardowego serwera VPS rozliczanego miesięcznie, Render platformy PaaS zarządzającej wdrożeniem bez dostępu do serwera, a komputer lokalny hostingiem we własnym zakresie.
+Wybrane warianty reprezentują różne modele udostępniania infrastruktury. Hosting współdzielony nie daje żadnej kontroli nad środowiskiem. Mikrus jest przykładem budżetowego serwera VPS rozliczanego rocznie, Hetzner standardowego serwera VPS rozliczanego miesięcznie, Render platformy PaaS zarządzającej wdrożeniem bez dostępu do serwera, a komputer lokalny hostingu we własnym zakresie.
 
 === Hosting współdzielony
 
-Hosting współdzielony polega na udziale w jednym serwerze zarządzanym przez dostawcę. Przykładem jest oferta nazwa.pl, która udostępnia środowisko do uruchamiania aplikacji napisanych w PHP, dostęp przez SSH oraz panel administracyjny @nazwa-hosting. Użytkownik nie ma dostępu do pełnego systemu i nie uruchamia własnych procesów systemowych.
+W ramach hostingu współdzielonego klienci dostawcy korzystają z tego samego serwera. Przykładem jest oferta nazwa.pl, która udostępnia środowisko do uruchamiania aplikacji napisanych w PHP, dostęp przez SSH oraz panel administracyjny @nazwa-hosting. Użytkownik nie ma dostępu do pełnego systemu i nie uruchamia własnych procesów systemowych.
 
 Wdrożenie ArtSea na takim hostingu jest niemożliwe. Aplikacja wymaga uruchomienia własnych kontenerów Dockera, na co typowe pakiety hostingów współdzielonych nie pozwalają. Wariant jest jednak objęty porównaniem, ponieważ niska cena czyni go opcją, na którą mogą trafić osoby bez wiedzy technicznej.
 
@@ -66,7 +72,7 @@ Wdrożenie aplikacji nie odpowiada jednak modelowi platformy. Render nie urucham
 
 Wdrożenie zbudowane od nowa w modelu platformy napotyka dodatkowe ograniczenia. Wariant bezpłatny usługi sieciowej usypia aplikację po 15 minutach bezczynności, a pierwsze wejście na stronę wywołuje wtedy kilkudziesięciosekundowe opóźnienie @render-docs-free. Wariant bezpłatny bazy danych wygasa 30 dni po utworzeniu i nie przechowuje kopii zapasowych @render-docs-free, więc nie nadaje się do utrzymywania portfolio. Plany płatne są rozliczane oddzielnie dla każdej usługi, co daje łączny koszt rzędu kilkunastu dolarów miesięcznie @render-pricing.
 
-Wdrożenie na platformie Render odpada, ponieważ wymagałoby przerobienia sposobu uruchamiania aplikacji. Nawet po takim przerobieniu pozostają wady, czyli wyższe koszty oraz przeniesienie wymagające od nowa konfiguracji u innego dostawcy, co osłabia niezależność od dostawcy opisaną w rozdziale @chapter-existing-solutions.
+Wdrożenie na platformie Render wymagałoby zmiany sposobu uruchamiania aplikacji. Nawet po tej zmianie koszty byłyby wyższe niż na serwerze VPS, a przeniesienie wdrożenia do innego dostawcy wymagałoby ponownej konfiguracji. Ograniczałoby to niezależność od dostawcy opisaną w rozdziale @chapter-existing-solutions.
 
 === Komputer lokalny
 
@@ -106,7 +112,7 @@ Rozwiązania różnią się przede wszystkim tym, czy wdrożenie da się uruchom
 
 Warianty VPS różnią się między sobą proporcją ceny do nakładu pracy. Mikrus jest najtańszym wariantem, w którym wdrożenie da się uruchomić, ale wymaga konfiguracji HTTPS poza skryptem instalacyjnym i uzależnia wystawienie witryny od usług dostawcy. Hetzner jest najtańszym wariantem, w którym skrypt instalacyjny obejmuje cały przebieg wdrożenia, więc jego roczny koszt jest wyższy, ale wdrożenie nie wymaga dodatkowych kroków.
 
-Odrębnym kryterium jest przeniesienie wdrożenia do innego dostawcy. W wariancie VPS przeniesienie sprowadza się do odtworzenia tego samego wdrożenia na nowym serwerze wraz z danymi portfolio. Na platformie PaaS przeniesienie wymaga od nowa konfiguracji w modelu kolejnego dostawcy, więc artysta za każdym razem powtarza pracę zależną od konkretnej platformy.
+Odrębnym kryterium jest przeniesienie wdrożenia do innego dostawcy. W wariancie VPS przeniesienie sprowadza się do odtworzenia tego samego wdrożenia na nowym serwerze wraz z danymi portfolio. Na platformie PaaS przeniesienie wymaga ponownej konfiguracji zgodnie z modelem kolejnego dostawcy, więc artysta za każdym razem powtarza pracę zależną od konkretnej platformy.
 
 Komputer lokalny pozostaje wariantem wypróbowania. Wdrożenie jest tam możliwe, ale jego dostępność zależy od działania komputera i łącza w domu artysty.
 
@@ -118,7 +124,7 @@ Stałe wdrożenie wiąże się z dwoma rodzajami wydatków. Pierwszym jest usłu
 
 Cena domeny zależy od końcówki i rejestratora. Rejestr domeny .pl pobiera za odnowienie 50 zł netto rocznie @dns-pl, a rejestrator rozliczający bez marży oferuje domenę .com za około 11 dolarów rocznie @cloudflare-registrar. Rejestratorzy zwykle doliczają własną marżę, więc w praktyce odnowienie bywa droższe @domain-prices. Cena pierwszego roku bywa niższa dzięki promocjom @domain-prices. Domenę można też wykupić u dostawcy hostingu, lecz zakup u rejestratora pozwala przenieść ją razem z wdrożeniem do innego dostawcy.
 
-Certyfikat TLS nie generuje kosztów. W trybie domyślnym Caddy pobiera i odnawia certyfikaty bezpłatnie, domyślnie od urzędu Let's Encrypt @caddy-automatic-https. Dostawcy oferują ponadto dodatkowe usługi, takie jak monitoring, które artysta może, ale nie musi opłacić.
+W trybie domyślnym Caddy bezpłatnie pobiera i odnawia certyfikaty TLS, korzystając standardowo z urzędu certyfikacji Let's Encrypt @caddy-automatic-https. Artysta może natomiast wykupić u dostawcy opcjonalne usługi, takie jak monitoring.
 
 @costs-table przedstawia roczny koszt poszczególnych wariantów, obejmujący hosting i domenę. Aby uprościć porównanie, koszt domeny przyjęto jednakowo we wszystkich wariantach, według ceny odnowienia rozliczanej bez marży. Kwoty dla Hetznera i Rendera przeliczono z euro i dolarów według średnich kursów NBP z 3 grudnia 2026 roku @nbp-eur @nbp-usd i zaokrąglono.
 
