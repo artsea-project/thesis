@@ -26,8 +26,8 @@
 
 #include "chapters/1_introduction.typ"
 #include "chapters/2_organization.typ"
-#include "chapters/3_methodology.typ"
+#include "chapters/4_methodology.typ"
 #include "chapters/3_existing_solutions.typ"
 #include "chapters/3_concept_and_solution_design.typ"
-#include "chapters/4_results.typ"
-#include "chapters/5_summary.typ"
+#include "chapters/5_results.typ"
+#include "chapters/6_summary.typ"
