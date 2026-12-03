@@ -36,7 +36,7 @@ Platforma oferuje również funkcjonalność kierowaną do osób poszukujących 
 
 WordPress umożliwia tworzenie różnych rodzajów witryn, w tym profesjonalnego portfolio, oraz dostosowywanie ich za pomocą motywów określających wygląd i wtyczek rozszerzających funkcjonalność.
 Dostępne są tysiące wtyczek rozszerzających możliwości systemu, dzięki czemu zakres funkcjonalności zależy głównie od dobranej konfiguracji.
-Oprogramowanie można pobrać i zainstalować samodzielnie, korzystając z własnego hostingu i domeny.
+Oprogramowanie można pobrać i zainstalować samodzielnie. Gotową witrynę można opublikować na wybranym hostingu pod własną domeną.
 WordPress jest dystrybuowany na licencji GPL, która pozwala instalować, użytkować, modyfikować i rozpowszechniać oprogramowanie, a także wykorzystywać jego kod w projektach komercyjnych, bez opłat licencyjnych @wordpress-features.
 
 == Porównanie rozwiązań
@@ -57,7 +57,7 @@ Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i w
 
     [Filtrowanie prac według kategorii i tagów], [Nie], [Nie], [Nie], [Wymaga konfiguracji],
 
-    [Możliwość bezpłatnego wypróbowania], [Tak], [Tak], [Tak], [Nie],
+    [Możliwość bezpłatnego wypróbowania], [Tak], [Tak], [Tak], [Tak],
 
     [Bezpłatne publikowanie gotowej witryny], [Tak], [Nie], [Nie dotyczy], [Nie],
 
@@ -79,7 +79,8 @@ Behance pozwala bezpłatnie prowadzić profil z pracami, jednak nie jest to samo
 WordPress jako bezpłatne oprogramowanie nie narzuca kosztów samej aplikacji. Użytkownik płaci jedynie za hosting i domenę, które może wykupić u dowolnego dostawcy.
 
 Odrębnym kryterium jest przetestowanie rozwiązania przed zapłaceniem.
-Canva, Squarespace i Behance udostępniają darmowe warianty lub okresy próbne, natomiast wypróbowanie WordPressa wymaga wcześniejszej instalacji na wykupionym hostingu.
+Canva, Squarespace i Behance udostępniają bezpłatne warianty lub okresy próbne.
+WordPressa można wypróbować lokalnie na własnym komputerze bez wykupywania hostingu.
 
 Rozwiązania różnią się także prostotą zarządzania pracami artysty.
 Canva i Squarespace wymuszają ręczne ustawianie pracy w galerii i dodawanie zdjęć.
