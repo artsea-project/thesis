@@ -17,8 +17,8 @@ subgraph server["Serwer"]
     end
 end
 
-visitor -->|"HTTP(S)"| public
-artist -->|"HTTP(S)"| public
+visitor -->|"HTTPS"| public
+artist -->|"HTTPS"| public
 artist -->|"HTTPS<br/>(wymaga logowania)"| admin
 app -->|"zapytania SQL"| db
 
