@@ -13,13 +13,16 @@ subgraph server["Serwer"]
             admin["Panel artysty<br/><span class='small-text'>Edycja portfolio</span>"]
         end
 
+        caddy["<span class='small-text'>Kontener</span><br/><span class='big-text'>Caddy</span><br/><span class='small-text'>certyfikaty HTTPS</span>"]
+
         db["<span class='small-text'>Kontener</span><br/><span class='big-text'>PostgreSQL</span><br/><span class='small-text'>treści i media</span>"]
     end
 end
 
-visitor -->|"HTTPS"| public
-artist -->|"HTTPS"| public
-artist -->|"HTTPS<br/>(wymaga logowania)"| admin
+visitor -->|"HTTPS"| caddy
+artist -->|"HTTPS"| caddy
+caddy -->|"przekazywanie żądań"| public
+caddy -->|"przekazywanie żądań"| admin
 app -->|"zapytania SQL"| db
 
 style visitor fill:#eaf1f7,stroke:#003865,stroke-width:2px,color:#003865
@@ -27,6 +30,7 @@ style artist fill:#fff0f2,stroke:#C10A27,stroke-width:2px,color:#C10A27
 style public fill:#eaf1f7,stroke:#003865,stroke-width:2px
 style admin fill:#fff0f2,stroke:#C10A27,stroke-width:2px,color:#C10A27
 style app fill:#ffffff,stroke:#003865,stroke-width:2px
+style caddy fill:#ffffff,stroke:#003865,stroke-width:2px
 style db fill:#ffffff,stroke:#003865,stroke-width:2px
 style server fill:#f5f8fb,stroke:#003865,stroke-width:2px
 style compose fill:#eaf1f7,stroke:#286083,stroke-width:2px,stroke-dasharray:8

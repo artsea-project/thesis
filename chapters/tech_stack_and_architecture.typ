@@ -15,6 +15,16 @@ Docker jest narzędziem służącym do konteneryzacji, umożliwiającym dokładn
 
 Dodatkowo użytkownik może wypróbować aplikację internetową utworzoną w tej pracy, uruchamiając projekt za pomocą Docker Desktop na własnym komputerze, i przetestować całą aplikację z widoku komputera oraz telefonu, zanim zdecyduje się na wykupienie VPS.
 
+=== Serwer proxy (ang. reverse proxy) - Caddy <sec-caddy>
+
+Caddy jest serwerem proxy, który pośredniczy w ruchu między przeglądarkami a aplikacją @caddy-docs. Zdecydowano się na jego wybór, ponieważ:
+
+- automatycznie wystawia i odnawia certyfikaty HTTPS, więc użytkownik nie wykonuje tych czynności ręcznie,
+- jest uruchamiany jako gotowy obraz kontenera, dzięki czemu jego wdrożenie wygląda tak samo jak wdrożenie aplikacji i bazy danych,
+- posiada bardzo prostą konfigurację, dzięki czemu skrypt instalacyjny może ją łatwo wygenerować automatycznie.
+
+Caddy udostępnia aplikację na standardowych portach HTTPS i przekazuje żądania do kontenera aplikacji, który sam nie musi być dostępny z internetu.
+
 === Język programowania - TypeScript
 
 Ponieważ w pracy tworzona jest aplikacja internetowa, możliwości wyboru języka były silnie ograniczone. Po stronie przeglądarki (ang. frontend) najpowszechniej wspieranym językiem jest JavaScript, ponieważ to on jest natywnie uruchamiany przez przeglądarki. Wiele współczesnych języków można obecnie skompilować do WebAssembly @webassembly, jednak ich wsparcie i ekosystem pozostają wciąż mniejsze w porównaniu z JavaScriptem.
@@ -101,12 +111,12 @@ Pomyślne zakończenie wszystkich kontroli było wymagane przed scaleniem propon
 
 === Ogólny zarys
 
-Aplikacja jest przeznaczona dla pojedynczego artysty i uruchamiana na infrastrukturze wybranej przez użytkownika (ang. self-hosting).
+Aplikacja jest przeznaczona dla pojedynczego artysty i uruchamiana na infrastrukturze wybranej przez użytkownika.
 Składa się z dwóch części.
 Pierwszą z nich jest część publiczna, widoczna dla odwiedzających bez logowania.
 Drugą jest panel artysty, dostępny wyłącznie po zalogowaniu.
 Obie części obsługuje jedna instancja aplikacji, serwer Next.js, współpracujący z bazą danych PostgreSQL.
-W podstawowej konfiguracji elementy te uruchamia Docker (podrozdział @sec-docker).
+Ruch przychodzący do aplikacji pośredniczy serwer proxy Caddy.
 Elementy te uruchamia Docker (podrozdział @sec-docker).
 
 #figure(
@@ -115,11 +125,10 @@ Elementy te uruchamia Docker (podrozdział @sec-docker).
 ) <fig-architektura>
 
 @fig-architektura przedstawia strukturę uruchomionej aplikacji w podstawowej konfiguracji.
-Odwiedzający odwołuje się do części publicznej przez protokół HTTPS.
-Artysta odwołuje się do części publicznej oraz panelu artysty przez protokół HTTPS.
-Obie części działają w tym samym kontenerze aplikacji.
+Odwiedzający i artysta odwołują się do aplikacji przez protokół HTTPS.
+Protokół ten obsługuje Caddy, który przekazuje żądania do kontenera aplikacji, w którym działają obie części.
 Kontener aplikacji pobiera treści i pliki mediów z kontenera PostgreSQL oraz je w nim zapisuje za pomocą zapytań SQL.
-Kontenery aplikacji i bazy danych uruchamia Docker Compose na pojedynczym serwerze.
+Kontenery Caddy, aplikacji i bazy danych uruchamia Docker Compose na pojedynczym serwerze.
 Wygląd strony publicznej i panelu artysty opisano w rozdziale @chapter-concept-and-solution-design, obejmującym warstwę stałą, warstwę zmienną oraz makiety.
 Niniejszy podrozdział omawia wyłącznie warstwę systemową.
 
@@ -127,11 +136,14 @@ Niniejszy podrozdział omawia wyłącznie warstwę systemową.
 // TODO: This seems like a good spot for the whole DB schema
 
 === Wdrożenie
-// TODO: Update this once the setup script is done.
+
+Pierwsze wdrożenie automatyzuje skrypt instalacyjny, który pyta o publiczny adres aplikacji, generuje konfigurację Caddy, uruchamia kontenery i wypisuje prywatny link do pierwszego logowania.
 Aplikację wdraża się jako obraz Dockera.
 Bazę danych uruchamia się jako drugi kontener.
 Konfigurację aplikacji stanowią zmienne środowiskowe.
 Obejmują one między innymi parametry połączenia z bazą danych oraz publiczny adres aplikacji.
-Przez trasę kontrolną `/api/health/db` (ang. health check) aplikacja raportuje stan połączenia z bazą danych.
-Wymagania wobec dostawcy ograniczają się do uruchomienia kontenerów, umożliwienia obsługi protokołu HTTPS oraz zapewnienia trwałego wolumenu bazy danych, jeśli działa ona w kontenerze.
+Przed uruchomieniem serwera kontener aplikacji wykonuje migracje bazy danych.
+Trasa `/api/health/db` wykonuje proste zapytanie do bazy danych i służy skryptowi do potwierdzenia, że wdrożenie zakończyło się poprawnie.
+Domyślnie skrypt uruchamia Caddy jako jeden z kontenerów, a użytkownik posiadający własny serwer proxy może skonfigurować wdrożenie tak, by żądania do aplikacji przekazywał ten serwer.
+Wymagania wobec dostawcy ograniczają się do serwera z systemem Linux z dostępem administracyjnym, publicznym adresem IP oraz otwartych portów 80 i 443.
 W środowisku deweloperskim aplikacja działa poza kontenerem, a Docker Compose uruchamia wyłącznie bazę danych.
