@@ -1,6 +1,6 @@
 = Analiza istniejących rozwiązań (Benjamin Jurewicz) <chapter-existing-solutions>
 
-W rozdziale @chapter-introduction określono problematykę niniejszej pracy. Artyści, studenci uczelni artystycznych i małe galerie potrzebują profesjonalnej obecności w sieci, jednak brak umiejętności programistycznych uniemożliwia im samodzielne zbudowanie witryny, a koszty zatrudnienia programistów stanowią barierę wejścia dla niezależnych twórców. Alternatywa w postaci rozproszonych profili w mediach społecznościowych prowadzi z kolei do niespójnego wizerunku. Odpowiedzią na te trudności mają być narzędzia typu "no-code", dlatego w niniejszym rozdziale przeanalizowano istniejące rozwiązania tego rodzaju pod kątem potrzeb artysty budującego portfolio internetowe. Wynikiem analizy jest wskazanie luki, której wypełnienie stanowi cel proponowanego systemu.
+W rozdziale @chapter-aim-and-scope określono problematykę niniejszej pracy. Artyści, studenci uczelni artystycznych i małe galerie potrzebują profesjonalnej obecności w sieci, jednak brak umiejętności programistycznych uniemożliwia im samodzielne zbudowanie witryny, a koszty zatrudnienia programistów stanowią barierę wejścia dla niezależnych twórców. Alternatywa w postaci rozproszonych profili w mediach społecznościowych prowadzi z kolei do niespójnego wizerunku. Odpowiedzią na te trudności mają być narzędzia typu "no-code", dlatego w niniejszym rozdziale przeanalizowano istniejące rozwiązania tego rodzaju pod kątem potrzeb artysty budującego portfolio internetowe. Wynikiem analizy jest wskazanie luki, której wypełnienie stanowi cel proponowanego systemu.
 
 == Dostępne rozwiązania
 
@@ -41,7 +41,7 @@ WordPress jest dystrybuowany na licencji GPL, która pozwala instalować, użytk
 
 == Porównanie rozwiązań
 
-Pojedyncze cechy nie przesądzają o przydatności rozwiązania, więc w tabeli @tab-comparison-platforms porównano rozwiązania według kryteriów istotnych dla artysty, takich jak przeznaczenie dla artystów, łatwość zarządzania pracami i ich przeglądania, możliwość bezpłatnego wypróbowania oraz warunki publikowania i utrzymania witryny.
+Pojedyncze cechy nie przesądzają o przydatności rozwiązania, więc w tabeli #ref(<tab-comparison-platforms>, supplement: none) porównano rozwiązania według kryteriów istotnych dla artysty, takich jak przeznaczenie dla artystów, łatwość zarządzania pracami i ich przeglądania, możliwość bezpłatnego wypróbowania oraz warunki publikowania i utrzymania witryny.
 Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i wskazać, w jakich obszarach rozwiązania te różnią się między sobą.
 
 #figure(
@@ -53,7 +53,7 @@ Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i w
 
     [Przeznaczenie dla artystów], [Nie], [Nie], [Tak], [Nie],
 
-    [System CMS do zarządzania pracami], [Nie], [Nie], [Tak], [Wymaga konfiguracji],
+    [CMS do zarządzania pracami], [Nie], [Nie], [Tak], [Wymaga konfiguracji],
 
     [Filtrowanie prac według kategorii i tagów], [Nie], [Nie], [Nie], [Wymaga konfiguracji],
 
