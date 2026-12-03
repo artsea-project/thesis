@@ -84,3 +84,8 @@ npm
 programatycznie
 shadcn
 ui
+Dockerem
+IPv
+PaaS
+WSL
+kilkudziesięciosekundowe
