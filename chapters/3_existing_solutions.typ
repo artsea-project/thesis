@@ -65,7 +65,7 @@ Zestawienie pozwala ustalić, które kryteria spełnia każde z rozwiązań, i w
 
     [Własna domena], [Tak], [Tak], [Nie], [Tak],
 
-    [Otwarty kod źródłowy], [Nie], [Nie], [Nie], [Tak],
+    [Publicznie dostępny kod źródłowy], [Nie], [Nie], [Nie], [Tak],
 
     [Publikowanie bez konfiguracji technicznej], [Tak], [Tak], [Tak], [Nie],
   ),
@@ -98,7 +98,7 @@ WordPress wymaga konfiguracji, by oferować podobną funkcjonalność.
 Na podstawie porównania lukę określono jako brak w opisanych wariantach połączenia trzech cech.
 Pierwszą z nich jest gotowa obsługa portfolio pojedynczego artysty, obejmująca system zarządzania pracami z filtrowaniem według kategorii i tagów.
 Drugą jest personalizacja ograniczona do tego zastosowania.
-Trzecią jest bezpłatne oprogramowanie o otwartym kodzie źródłowym, możliwe do uruchomienia na wybranej infrastrukturze.
+Trzecią jest bezpłatne oprogramowanie z publicznie dostępnym kodem źródłowym, możliwe do uruchomienia na wybranej infrastrukturze.
 
 Każde z rozwiązań pokrywa zdefiniowany zestaw cech tylko częściowo.
 Canva, Squarespace i Behance wiążą publikację z infrastrukturą własnej platformy i nie oferują gotowego filtrowania prac według kategorii i tagów, a WordPress zapewnia niezależność infrastruktury i otwarty kod, lecz dopiero konfiguracja pozwala osiągnąć w nim podobną obsługę portfolio.
